@@ -4,20 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@raatkril</title>
-  <meta name="description" content="@raatkril">
+  <meta name="description" content="@raatkril — I need to touch grass ig.">
+  <meta name="theme-color" content="#050506">
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #000000;
-      --surface: #0b0b0d;
-      --surface-hover: #141418;
-      --line: rgba(255, 255, 255, 0.1);
-      --line-strong: rgba(255, 255, 255, 0.22);
+      --bg: #050506;
+      --surface: rgba(255, 255, 255, 0.03);
+      --surface-hover: rgba(255, 255, 255, 0.065);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.2);
       --text: #f4f4f5;
-      --muted: #8a8a93;
+      --muted: #8c8c96;
+      --subtle: #52525b;
     }
 
     * {
@@ -32,6 +34,7 @@
       color: var(--text);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
@@ -41,212 +44,76 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background: var(--bg);
+      padding: 32px 24px 64px;
+      position: relative;
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(255, 255, 255, 0.055), transparent 72%),
+        var(--bg);
     }
 
-    /* Tiny three-dash menu button */
-    .menu-btn {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      z-index: 60;
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: #070709;
-      color: var(--text);
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3.5px;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    .menu-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--line-strong);
-    }
-
-    .menu-btn:active {
-      transform: scale(0.94);
-    }
-
-    .menu-btn span {
-      display: block;
-      width: 14px;
-      height: 1.5px;
-      background: currentColor;
-      border-radius: 2px;
-      transition: transform 0.18s ease, opacity 0.14s ease;
-    }
-
-    .menu-btn[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(5px) rotate(45deg);
-    }
-    .menu-btn[aria-expanded="true"] span:nth-child(2) {
-      opacity: 0;
-    }
-    .menu-btn[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-5px) rotate(-45deg);
-    }
-
-    /* Click-outside backdrop */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 45;
-      background: transparent;
-      pointer-events: none;
-    }
-
-    .backdrop.open {
-      pointer-events: auto;
-    }
-
-    /* Ultra-compact dropdown menu */
-    .menu-pop {
-      position: fixed;
-      top: 58px;
-      right: 18px;
-      z-index: 55;
-      min-width: 148px;
-      max-width: 230px;
-      background: #09090b;
-      border: 1px solid var(--line-strong);
-      border-radius: 12px;
-      padding: 6px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.9);
-      opacity: 0;
-      transform: translateY(-5px) scale(0.97);
-      transform-origin: top right;
-      pointer-events: none;
-      transition: opacity 0.15s ease, transform 0.15s ease;
-    }
-
-    .menu-pop.open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .menu-pop button.app-trigger {
-      width: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 7px 10px;
-      border-radius: 8px;
-      text-align: left;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.14s ease;
-    }
-
-    .menu-pop button.app-trigger:hover {
-      background: var(--surface-hover);
-    }
-
-    /* Sub-menu shown after clicking "Study Journal" */
-    .app-panel {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding: 6px;
-      width: 212px;
-    }
-
-    .app-panel.open {
-      display: flex;
-    }
-
-    .app-note {
-      font-size: 12px;
-      line-height: 1.4;
-      color: var(--muted);
-      padding: 2px 4px 4px;
-    }
-
-    .app-panel a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: #111114;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 12.5px;
-      font-weight: 500;
-      transition: background 0.14s ease, border-color 0.14s ease;
-    }
-
-    .app-panel a:hover {
-      background: #1a1a1f;
-      border-color: var(--line-strong);
-    }
-
-    .app-panel a .tag {
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .back-btn {
-      align-self: flex-start;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 11px;
-      padding: 2px 4px;
-      cursor: pointer;
-    }
-
-    .back-btn:hover {
-      color: var(--text);
-    }
-
-    /* Main centered content */
     main {
       width: 100%;
-      max-width: 560px;
-      text-align: center;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.06s; }
+    .delay-2 { animation-delay: 0.14s; }
+    .delay-3 { animation-delay: 0.22s; }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
     }
 
     h1 {
-      font-size: clamp(3rem, 11vw, 5.5rem);
+      font-size: clamp(2.85rem, 11vw, 4.75rem);
       font-weight: 800;
       letter-spacing: -0.045em;
-      line-height: 1;
+      line-height: 1.02;
       color: #ffffff;
     }
 
     .tagline {
-      margin-top: 14px;
-      font-size: 14px;
+      margin-top: 16px;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
       color: var(--muted);
-      line-height: 1.45;
-      max-width: 340px;
+      line-height: 1.5;
+    }
+
+    .divider {
+      width: 36px;
+      height: 1px;
+      background: var(--line-strong);
+      margin: 34px 0 30px;
     }
 
     .links {
-      margin-top: 52px;
       width: 100%;
-      max-width: 300px;
+      max-width: 320px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -255,10 +122,9 @@
     .link-card {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 9px;
+      justify-content: space-between;
       width: 100%;
-      padding: 12px 18px;
+      padding: 13px 16px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -266,7 +132,10 @@
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      letter-spacing: -0.01em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
     }
 
     .link-card:hover {
@@ -275,114 +144,99 @@
       transform: translateY(-1px);
     }
 
-    .link-card svg {
+    .link-card:active {
+      transform: translateY(0);
+    }
+
+    .link-card:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.45);
+      outline-offset: 2px;
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .link-icon {
       width: 16px;
       height: 16px;
       flex: none;
-      opacity: 0.85;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+
+    .link-card:hover .link-icon {
+      color: var(--text);
+    }
+
+    .link-arrow {
+      width: 14px;
+      height: 14px;
+      flex: none;
+      color: var(--subtle);
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .link-card:hover .link-arrow {
+      color: var(--muted);
+      transform: translate(1.5px, -1.5px);
     }
 
     footer {
       position: fixed;
-      bottom: 18px;
+      bottom: 20px;
       left: 0;
       right: 0;
       text-align: center;
-      font-size: 11px;
-      color: #3f3f46;
+      font-size: 11.5px;
+      letter-spacing: 0.01em;
+      color: var(--subtle);
       pointer-events: none;
     }
   </style>
 </head>
 <body>
-
-  <!-- Three-dash menu button -->
-  <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPop">
-    <span></span>
-    <span></span>
-    <span></span>
-  </button>
-
-  <div class="backdrop" id="backdrop"></div>
-
-  <!-- Tiny dropdown menu: only Study Journal -> note + downloads -->
-  <nav class="menu-pop" id="menuPop" aria-hidden="true">
-    <button type="button" class="app-trigger" id="appTrigger">Study Journal</button>
-
-    <div class="app-panel" id="appPanel">
-      <button type="button" class="back-btn" id="backBtn">← Back</button>
-      <p class="app-note">BTW, this is a little app I made for fun. Download at your own risk.</p>
-      <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal-setup.exe">
-        <span>Windows</span>
-        <span class="tag">.exe</span>
-      </a>
-      <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal.apk">
-        <span>Android</span>
-        <span class="tag">.apk</span>
-      </a>
-    </div>
-  </nav>
-
-  <!-- Main minimal page (edit text and links below anytime) -->
   <main>
-    <h1>@raatkril</h1>
-    <p class="tagline">BWAHAHAHAA it feels so cool to put your own website in bio.</p>
+    <h1 class="reveal">@raatkril</h1>
+    <p class="tagline reveal delay-1">I need to touch grass ig.</p>
 
-    <div class="links">
+    <div class="divider reveal delay-2" aria-hidden="true"></div>
+
+    <div class="links reveal delay-3">
       <a class="link-card" href="mailto:contact@raatkril.in">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="4" width="20" height="16" rx="2"/>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        <span class="link-left">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+          <span>contact@raatkril.in</span>
+        </span>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"/>
+          <path d="M8 7h9v9"/>
         </svg>
-        <span>contact@raatkril.in</span>
       </a>
 
       <a class="link-card" href="https://instagram.com/raatkril" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2" y="2" width="20" height="20" rx="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+        <span class="link-left">
+          <svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Instagram</span>
+        </span>
+        <svg class="link-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"/>
+          <path d="M8 7h9v9"/>
         </svg>
-        <span>Instagram</span>
       </a>
     </div>
   </main>
 
-  <footer>© raatkril</footer>
-
-  <script>
-    const menuBtn = document.getElementById("menuBtn");
-    const menuPop = document.getElementById("menuPop");
-    const backdrop = document.getElementById("backdrop");
-    const appTrigger = document.getElementById("appTrigger");
-    const appPanel = document.getElementById("appPanel");
-    const backBtn = document.getElementById("backBtn");
-
-    function showRoot() {
-      appTrigger.hidden = false;
-      appPanel.classList.remove("open");
-    }
-
-    function setOpen(open) {
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuPop.classList.toggle("open", open);
-      menuPop.setAttribute("aria-hidden", String(!open));
-      backdrop.classList.toggle("open", open);
-      if (!open) showRoot();
-    }
-
-    menuBtn.addEventListener("click", () => {
-      setOpen(!menuPop.classList.contains("open"));
-    });
-    appTrigger.addEventListener("click", () => {
-      appTrigger.hidden = true;
-      appPanel.classList.add("open");
-    });
-    backBtn.addEventListener("click", showRoot);
-    backdrop.addEventListener("click", () => setOpen(false));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
-    });
-  </script>
+  <footer class="reveal delay-3">© raatkril</footer>
 </body>
 </html>
