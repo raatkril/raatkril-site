@@ -1,0 +1,33 @@
+:root{--bg:#fff;--alt:#f6f6f6;--ink:#111;--soft:#666;--line:#e6e6e6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0c0c;--alt:#161616;--ink:#f3f3f3;--soft:#999;--line:#292929;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 Inter,system-ui,-apple-system,sans-serif;padding:0 1.25rem 3rem}
+.wrap{max-width:46rem;margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;border-bottom:1px solid var(--line);font-weight:600}
+nav a{color:var(--ink);text-decoration:none}
+nav .links{display:flex;gap:1rem;flex-wrap:wrap;font-weight:500;font-size:.9rem}
+nav .links a{color:var(--soft)}
+nav .links a:hover,nav .links a[aria-current=page]{color:var(--ink)}
+main{padding:2.5rem 0 2rem}
+h1{font-size:clamp(1.75rem,4vw,2.25rem);font-weight:600;letter-spacing:-.025em;line-height:1.2;margin-bottom:.4rem}
+.meta{color:var(--soft);font-size:.9rem;margin-bottom:1.75rem}
+h2{font-size:1.15rem;font-weight:600;margin:2rem 0 .6rem}
+p,ul,ol{margin-bottom:.9rem;color:var(--ink)}
+ul,ol{padding-left:1.3rem}
+li{margin-bottom:.4rem}
+a{color:var(--ink)}
+.card{background:var(--alt);border:1px solid var(--line);border-radius:.75rem;padding:1rem 1.15rem;margin:1.25rem 0}
+.muted{color:var(--soft);font-size:.92rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;background:var(--alt);padding:.1rem .35rem;border-radius:.3rem}
+details{border-top:1px solid var(--line);padding:.85rem 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--soft)}
+details[open] summary::after{content:"−"}
+details p{margin:.6rem 0 0;color:var(--soft)}
+.btn{display:inline-block;padding:.6rem 1rem;border-radius:.5rem;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;font-size:.9rem;margin-top:.5rem}
+footer{border-top:1px solid var(--line);padding-top:1.5rem;color:var(--soft);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+footer a{color:var(--soft);text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+footer .links{display:flex;gap:1rem;flex-wrap:wrap}
