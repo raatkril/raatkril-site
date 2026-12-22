@@ -4,23 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@raatkril</title>
-  <meta name="description" content="Official page of @raatkril. Contact me@raatkril.com, Instagram @raatkril, and downloads for Raatkril Study Journal.">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=3">
-  <link rel="icon" type="image/png" href="favicon.png?v=3">
-  <link rel="apple-touch-icon" href="favicon.png?v=3">
+  <meta name="description" content="@raatkril">
+  <!-- No favicon on the main minimal page -->
+  <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #08080a;
-      --surface: #121215;
-      --surface-hover: #1b1b20;
-      --line: rgba(255, 255, 255, 0.1);
+      --bg: #000000;
+      --surface: #0b0b0d;
+      --surface-hover: #141418;
+      --line: rgba(255, 255, 255, 0.09);
       --line-strong: rgba(255, 255, 255, 0.2);
       --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #ffffff;
+      --muted: #8a8a93;
     }
 
     * {
@@ -45,32 +43,28 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background:
-        radial-gradient(ellipse 65% 45% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 65%),
-        var(--bg);
+      background: var(--bg);
     }
 
-    /* Corner three-dash menu button */
+    /* Compact corner three-dash menu button */
     .menu-btn {
       position: fixed;
-      top: 22px;
-      right: 22px;
+      top: 20px;
+      right: 20px;
       z-index: 60;
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       border: 1px solid var(--line);
-      background: rgba(18, 18, 21, 0.85);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: #070709;
       color: var(--text);
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
 
     .menu-btn:hover {
@@ -84,201 +78,178 @@
 
     .menu-btn span {
       display: block;
-      width: 18px;
-      height: 1.8px;
+      width: 15px;
+      height: 1.6px;
       background: currentColor;
       border-radius: 2px;
-      transition: transform 0.22s ease, opacity 0.18s ease;
+      transition: transform 0.2s ease, opacity 0.16s ease;
     }
 
     .menu-btn[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(6.8px) rotate(45deg);
+      transform: translateY(5.6px) rotate(45deg);
     }
     .menu-btn[aria-expanded="true"] span:nth-child(2) {
       opacity: 0;
     }
     .menu-btn[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-6.8px) rotate(-45deg);
+      transform: translateY(-5.6px) rotate(-45deg);
     }
 
-    /* Backdrop & slide-out drawer */
+    /* Subtle click-outside backdrop */
     .backdrop {
       position: fixed;
       inset: 0;
       z-index: 45;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      opacity: 0;
+      background: transparent;
       pointer-events: none;
-      transition: opacity 0.22s ease;
     }
 
     .backdrop.open {
-      opacity: 1;
       pointer-events: auto;
     }
 
-    .drawer {
+    /* Small, clean dropdown menu */
+    .menu-pop {
       position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      width: min(320px, 88vw);
-      background: var(--surface);
-      border-left: 1px solid var(--line);
-      padding: 82px 20px 28px;
+      top: 66px;
+      right: 20px;
+      z-index: 55;
+      width: 224px;
+      background: #09090b;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transform: translateX(102%);
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow-y: auto;
+      gap: 4px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
 
-    .drawer.open {
-      transform: translateX(0);
+    .menu-pop.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
     }
 
-    .drawer-label {
-      font-size: 11px;
+    .menu-lbl {
+      font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--muted);
-      padding: 12px 10px 4px;
+      padding: 6px 8px 2px;
     }
 
-    .drawer-label:first-child {
-      padding-top: 0;
-    }
-
-    .drawer a {
+    .menu-pop a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.02);
+      padding: 8px 10px;
+      border-radius: 9px;
       color: var(--text);
       text-decoration: none;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 500;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .drawer a:hover {
+    .menu-pop a:hover {
       background: var(--surface-hover);
-      border-color: var(--line-strong);
-      transform: translateX(-2px);
     }
 
-    .drawer a.primary {
+    .menu-pop a.app-link {
       background: #ffffff;
-      color: #09090b;
-      border-color: #ffffff;
+      color: #000000;
       font-weight: 600;
+      margin-bottom: 2px;
     }
 
-    .drawer a.primary:hover {
+    .menu-pop a.app-link:hover {
       background: #e4e4e7;
-      border-color: #e4e4e7;
     }
 
-    .drawer a span.sub {
-      font-size: 12px;
+    .menu-pop a .tag {
+      font-size: 11px;
       color: var(--muted);
       font-weight: 400;
     }
 
-    .drawer a.primary span.sub {
+    .menu-pop a.app-link .tag {
       color: #3f3f46;
     }
 
-    .drawer-foot {
-      margin-top: auto;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
+    .menu-div {
+      height: 1px;
+      background: var(--line);
+      margin: 4px 2px;
+    }
+
+    .menu-foot {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
-      font-size: 12px;
+      gap: 2px 10px;
+      padding: 4px 8px 2px;
     }
 
-    .drawer-foot a {
-      border: 0;
-      background: transparent;
-      padding: 0;
+    .menu-foot a {
+      padding: 2px 0;
+      font-size: 11px;
       color: var(--muted);
-      font-size: 12px;
+      font-weight: 400;
     }
 
-    .drawer-foot a:hover {
-      color: var(--text);
+    .menu-foot a:hover {
       background: transparent;
-      transform: none;
+      color: var(--text);
     }
 
     /* Main centered content */
     main {
       width: 100%;
-      max-width: 460px;
+      max-width: 560px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
-    }
-
-    .avatar {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 1px solid var(--line-strong);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
-      background: #111111;
-    }
-
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      display: block;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 7vw, 3.25rem);
+      font-size: clamp(3rem, 11vw, 5.5rem);
       font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-      color: var(--accent);
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: #ffffff;
     }
 
     .links {
+      margin-top: 54px;
       width: 100%;
+      max-width: 300px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .link-card {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       width: 100%;
-      padding: 14px 20px;
-      border-radius: 14px;
+      padding: 12px 18px;
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface);
       color: var(--text);
       text-decoration: none;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
     }
 
     .link-card:hover {
@@ -288,10 +259,10 @@
     }
 
     .link-card svg {
-      width: 18px;
-      height: 18px;
+      width: 16px;
+      height: 16px;
       flex: none;
-      opacity: 0.9;
+      opacity: 0.85;
     }
 
     footer {
@@ -300,8 +271,8 @@
       left: 0;
       right: 0;
       text-align: center;
-      font-size: 12px;
-      color: #52525b;
+      font-size: 11px;
+      color: #3f3f46;
       pointer-events: none;
     }
   </style>
@@ -309,7 +280,7 @@
 <body>
 
   <!-- Three-dash menu button -->
-  <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPop">
     <span></span>
     <span></span>
     <span></span>
@@ -317,48 +288,32 @@
 
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- Slide-out menu -->
-  <aside class="drawer" id="drawer" aria-hidden="true">
-    <div class="drawer-label">Raatkril Study Journal</div>
-    <a href="study-journal.html" class="primary">
-      <span>Open App Website</span>
-      <span class="sub">↗</span>
+  <!-- Compact dropdown menu -->
+  <nav class="menu-pop" id="menuPop" aria-hidden="true">
+    <a href="study-journal.html" class="app-link">
+      <span>Study Journal</span>
+      <span class="tag">↗</span>
     </a>
-
-    <div class="drawer-label">Downloads</div>
+    <div class="menu-lbl">Download App</div>
     <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal-setup.exe">
-      <span>Download for Windows</span>
-      <span class="sub">.exe</span>
+      <span>Windows</span>
+      <span class="tag">.exe</span>
     </a>
     <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal.apk">
-      <span>Download for Android</span>
-      <span class="sub">.apk</span>
+      <span>Android</span>
+      <span class="tag">.apk</span>
     </a>
-
-    <div class="drawer-label">Connect</div>
-    <a href="mailto:me@raatkril.com">
-      <span>Email</span>
-      <span class="sub">me@raatkril.com</span>
-    </a>
-    <a href="https://instagram.com/raatkril" target="_blank" rel="noopener noreferrer">
-      <span>Instagram</span>
-      <span class="sub">@raatkril</span>
-    </a>
-
-    <div class="drawer-foot">
+    <div class="menu-div"></div>
+    <div class="menu-foot">
       <a href="privacy-policy.html">Privacy</a>
       <a href="terms.html">Terms</a>
       <a href="support.html">Support</a>
-      <a href="data-deletion.html">Data Deletion</a>
+      <a href="data-deletion.html">Data</a>
     </div>
-  </aside>
+  </nav>
 
-  <!-- Main minimal page (edit the text and links below anytime) -->
+  <!-- Main minimal page (edit text and links below anytime) -->
   <main>
-    <div class="avatar" aria-hidden="true">
-      <img src="favicon.svg?v=3" alt="">
-    </div>
-
     <h1>@raatkril</h1>
 
     <div class="links">
@@ -376,7 +331,7 @@
           <circle cx="12" cy="12" r="4"/>
           <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/>
         </svg>
-        <span>Instagram · @raatkril</span>
+        <span>Instagram</span>
       </a>
     </div>
   </main>
@@ -385,19 +340,18 @@
 
   <script>
     const menuBtn = document.getElementById("menuBtn");
-    const drawer = document.getElementById("drawer");
+    const menuPop = document.getElementById("menuPop");
     const backdrop = document.getElementById("backdrop");
 
     function setOpen(open) {
       menuBtn.setAttribute("aria-expanded", String(open));
-      drawer.classList.toggle("open", open);
-      drawer.setAttribute("aria-hidden", String(!open));
+      menuPop.classList.toggle("open", open);
+      menuPop.setAttribute("aria-hidden", String(!open));
       backdrop.classList.toggle("open", open);
     }
 
     menuBtn.addEventListener("click", () => {
-      const isOpen = drawer.classList.contains("open");
-      setOpen(!isOpen);
+      setOpen(!menuPop.classList.contains("open"));
     });
     backdrop.addEventListener("click", () => setOpen(false));
     document.addEventListener("keydown", (e) => {
