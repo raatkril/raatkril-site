@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raatkril Study Journal</title>
+<meta name="description" content="Plan today, track your study hours, replay webcam time-lapses, monitor mock tests, keep a daily journal and track expenses on Windows PC and Android.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--alt:#f6f6f6;--ink:#111;--soft:#666;--line:#e6e6e6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0c0c;--alt:#161616;--ink:#f3f3f3;--soft:#999;--line:#292929;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c0c0c;--alt:#161616;--ink:#f3f3f3;--soft:#999;--line:#292929;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:56rem;margin:auto;padding:0 1.25rem}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.2}
+h1{font-size:clamp(2.2rem,6vw,3.5rem)}h2{font-size:1.6rem}h3{font-size:1rem;letter-spacing:0}
+p,small{color:var(--soft)}
+nav,.row,.li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+nav{padding:1rem 0;font-weight:600}
+.btn,button,summary{font:500 .9rem Inter,system-ui,sans-serif;padding:.6rem 1rem;border-radius:.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+.solid,summary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button[aria-pressed=true]{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+details{position:relative}summary{list-style:none}summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;top:110%;width:12rem;background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.25rem;z-index:5}
+.menu a{display:block;padding:.6rem;color:var(--ink);text-decoration:none}.menu a:hover{background:var(--alt)}
+.center{text-align:center;padding:4.5rem 0}.center p{margin:1rem auto 1.75rem;max-width:30rem}.center .row{justify-content:center}
+section{border-top:1px solid var(--line);padding:4rem 0}
+section>p{margin:.4rem 0 1.5rem}
+.box{border:1px solid var(--line);border-radius:.75rem;padding:1.25rem;min-width:0}
+.two,.four{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+.four{grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr))}
+.stack>*+*{margin-top:1rem}
+.li{padding:.55rem 0;border-top:1px solid var(--line)}
+label.li{justify-content:flex-start;cursor:pointer}
+input{accent-color:var(--ink)}input:checked+span{color:var(--soft);text-decoration:line-through}
+.num{display:block;font-size:2rem;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+video,.screen{width:100%;aspect-ratio:16/9;border-radius:.75rem;background:#111;color:#fff}
+.screen{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.5rem}
+.screen .num{font-size:clamp(2.2rem,9vw,5rem);font-weight:500}
+.screen i{width:60%;height:3px;background:#444}.screen u{display:block;height:100%;background:#fff}
+[hidden]{display:none!important}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;max-width:20rem;margin:1rem auto;text-align:center;font-size:.75rem}
+.cal button{padding:0;aspect-ratio:1;font-size:.75rem}
+[data-h="0"]{background:#9ca3af33!important;color:var(--soft);border-color:#9ca3af44!important}[data-h="1"]{background:#b05c6073!important}[data-h="2"]{background:#b87a5c73!important}[data-h="3"]{background:#b49c6873!important}[data-h="4"]{background:#84987073!important}[data-h="5"]{background:#58846c73!important}
+svg{width:100%;max-height:11rem;fill:currentColor;font-size:12px}
+.bar{height:6px;background:var(--line);border-radius:9px}.bar i{display:block;height:100%;background:var(--ink);border-radius:9px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:7rem;border-bottom:1px solid var(--line)}.chart i{flex:1;background:var(--ink)}
+.mini{font-size:.85rem;color:var(--soft);margin-top:.75rem}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--soft);font-size:.85rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+footer a{color:var(--soft);text-decoration:none}footer a:hover{color:var(--ink);text-decoration:underline}
+.flinks{display:flex;gap:1rem;flex-wrap:wrap}
+video,canvas{display:block;max-width:36rem;width:100%;height:auto;margin:auto;border-radius:.75rem}
+#report{display:flex;flex-wrap:wrap;max-width:40rem;margin:auto;border:1px solid var(--line);border-radius:.75rem;overflow:hidden;font-size:.75rem}
+.rmain{flex:3 1 18rem;padding:1rem;min-width:0}.rmain>*+*{margin-top:.6rem}
+#report aside{flex:1 1 11rem;padding:1rem;background:var(--alt);border-left:2px dashed var(--line)}
+#report .box{padding:.6rem .75rem}#report .li{padding:.3rem 0}#report small{display:block}#report aside h3{margin:.25rem 0 .5rem}
+.head{border-bottom:2px solid var(--ink);padding-bottom:.4rem}
+.n{display:block;font-size:1.35rem;font-weight:600}
+.ring{width:3.6rem;height:3.6rem;border-radius:50%;display:grid;place-items:center;font-weight:600;background:radial-gradient(var(--bg) 58%,transparent 60%),conic-gradient(var(--ink) 58%,var(--line) 0)}
+#report .chart{height:4.5rem;background:linear-gradient(transparent 20%,var(--soft) 20% calc(20% + 1px),transparent 0)}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:.5rem}.cells>div{padding:.5rem}.cells>div+div{border-left:1px solid var(--line)}
+.devices{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2rem}
+.laptop,.phone{border:.4rem solid #222;background:var(--bg);padding:1rem}
+.laptop{flex:0 1 22rem;min-height:11rem;border-radius:.7rem .7rem .15rem .15rem;border-bottom-width:.9rem}
+.phone{flex:0 1 12rem;min-height:15rem;border-radius:1.6rem}
+.box .bar{margin-top:.5rem}
+video,canvas{max-width:100%}
+#report{display:block;max-width:none;font-size:.85rem;border-radius:.75rem}
+#report>*{margin:0;padding:1rem 1.25rem}#report>*+*{border-top:1px solid var(--line)}
+#report .head{border-bottom:2px solid var(--ink)}
+#report .cells{border:0;border-radius:0;padding:0;border-top:1px solid var(--line)}#report .cells>div{padding:1rem 1.25rem}
+#report .rg{display:grid;grid-template-columns:2fr 1fr;gap:1.5rem}#report .three{grid-template-columns:repeat(3,1fr)}
+#report h3{margin-bottom:.5rem}#report .chart{height:9rem}.rg>div{min-width:0}
+.cells{display:grid;grid-template-columns:repeat(4,1fr)}.money{grid-template-columns:repeat(3,1fr);gap:1rem}.gap{margin-top:1rem}
+.devices{display:grid;grid-template-columns:2fr 1fr;align-items:stretch;gap:1rem}.devices>*{min-height:0}
+@media(max-width:36rem){.cells{grid-template-columns:1fr 1fr}.cells>div:nth-child(3){border-left:0}#report .rg,#report .three{grid-template-columns:1fr}.money{grid-template-columns:repeat(3,1fr);gap:.5rem}.money .n{font-size:1.1rem}}
+.xp{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;max-width:36rem;margin:.6rem auto 0}.xp button{font-size:.8rem;padding:.35rem .7rem}
+.mpick{text-align:center;margin-top:.75rem}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:1rem 0}.wk button{padding:1.25rem 0;font-size:.75rem}
+.yr{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;overflow-x:auto;margin:1rem 0;padding-bottom:.5rem}.yr button{padding:0;border-radius:2px}
+</style>
+
+<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg?v=3">
+<link rel="icon" type="image/png" href="favicon.png?v=3">
+<link rel="apple-touch-icon" href="favicon.png?v=3">
+</head>
+<body>
+<div class="wrap">
+<nav><span>Raatkril Study Journal</span><details id="get"><summary>Get the app</summary><div class="menu"><a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal.apk">Android</a><a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal-setup.exe">Windows PC</a></div></details></nav>
+<main>
+<div class="center"><h1>Make every study hour count.</h1><p>Plan today, track your hours and watch your scores move, on your PC and your Android phone.</p>
+<div class="row"><a class="btn solid" href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal.apk">Download for Android</a><a class="btn" href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal-setup.exe">Download for PC</a></div></div>
+
+<section><h2>Watch your hard work play back</h2><p>Record yourself with your webcam and replay hours of study as a time-lapse. Tap the video to pause.</p>
+
+<video id="vid" src="downloads/timelapse.mp4" muted loop autoplay playsinline controls hidden></video>
+<canvas id="screen" width="960" height="540" role="img" aria-label="Animated time-lapse of a student at a desk as evening turns to night"></canvas>
+<div class="xp"><button onclick="this.nextElementSibling.textContent='Export is available in the app.'">⤓ Export video</button><small role="status"></small></div>
+</section>
+
+<section><h2>Know what to study today</h2><p>Plan the day’s tasks, tick them off and see how long you studied.</p>
+<div class="two"><div class="box"><small>Studied today</small><span class="num">2h 45m</span></div><div class="box"><label class="li"><input type="checkbox" checked><span>Revise motion</span></label><label class="li"><input type="checkbox" checked><span>Solve algebra questions</span></label><label class="li"><input type="checkbox"><span>Write English essay</span></label></div></div></section>
+
+<section><h2>Syncs across your devices</h2><p>Tick a task on one device and it updates on the other over local Wi-Fi.</p>
+<div class="devices"><div class="laptop"><h3>PC</h3><label class="li"><input type="checkbox" class="sync"><span>Write English essay</span></label></div><div class="phone"><h3>Android</h3><label class="li"><input type="checkbox" class="sync"><span>Write English essay</span></label></div></div></section>
+
+<section><h2>See yourself improving</h2><p>Your study days, test scores and subjects in one place.</p>
+<div class="stack">
+<div class="box"><div class="row"><h3>Study heat map</h3><div><button data-view="week" aria-pressed="false">Week</button> <button data-view="mon" aria-pressed="true">Month</button> <button data-view="year" aria-pressed="false">Year</button></div></div>
+<div id="v-week" class="wk" hidden></div><div id="v-year" class="yr" hidden></div>
+<div id="v-mon"><div class="mpick"><button data-m="10" aria-pressed="false">November</button> <button data-m="11" aria-pressed="true">December</button></div><div class="cal" id="cal"></div></div><p id="day" aria-live="polite"></p></div>
+<div class="two"><div class="box"><h3>Mock tests (%)</h3><svg viewBox="0 0 320 150" role="img" aria-label="Mock test scores: 52, 58, 55, 67, 74"><polyline points="20,95 90,83 160,89 230,65 300,51" fill="none" stroke="currentColor" stroke-width="2"/><g text-anchor="middle"><text x="20" y="82">52</text><text x="90" y="70">58</text><text x="160" y="76">55</text><text x="230" y="52">67</text><text x="300" y="38">74</text><text x="20" y="140">T1</text><text x="90" y="140">T2</text><text x="160" y="140">T3</text><text x="230" y="140">T4</text><text x="300" y="140">T5</text></g></svg></div>
+<div class="box"><h3>Subjects</h3><p>Maths, 80%</p><div class="bar"><i style="width:80%"></i></div><p>Physics, 55%</p><div class="bar"><i style="width:55%"></i></div><p>English, 35%</p><div class="bar"><i style="width:35%"></i></div></div></div>
+</div>
+<p class="mini">Week of 14 to 20 December: 16h studied, 6 of 7 days, best day 5h</p>
+<p class="mini">1 to 22 December vs November: 51h vs 53h, mock average 71% vs 55%</p></section>
+
+<section><h2>Your month on one page</h2><p>Monthly report, December 2026, up to the 22nd.</p>
+<div id="report"><div class="row head"><h3>December 2026</h3><small>Raatkril monthly report</small></div><div class="cells"><div><small>Total study</small><span class="n">51h</span><small>58% of target</small></div><div><small>Daily average</small><span class="n">2.3h</span><small>target 4h</small></div><div><small>Task score</small><span class="n">82%</span><small>tasks done</small></div><div><small>Mock average</small><span class="n">71%</span><small>2 tests</small></div></div><div class="rg"><div class="wide"><h3>Daily study</h3><div class="chart" id="chart" role="img" aria-label="Hours studied each day in December"></div></div><div><h3>Highlights</h3><div class="li"><span>Best day</span><b>5h</b></div><div class="li"><span>On target</span><b>6 of 22</b></div><div class="li"><span>Missed</span><b>4 days</b></div><div class="li"><span>Best streak</span><b>5 days</b></div></div></div><div class="rg three"><div><h3>Subjects</h3><div class="li"><span>Maths</span><b>72 → 80%</b></div><div class="li"><span>Physics</span><b>50 → 55%</b></div><div class="li"><span>English</span><b>32 → 35%</b></div></div><div><h3>Study time</h3><div class="li"><span>On camera</span><b>30h</b></div><div class="li"><span>Off camera</span><b>21h</b></div><div class="li"><span>Target</span><b>88h</b></div></div><div><h3>Money</h3><div class="li"><span>Income</span><b>₹1,000</b></div><div class="li"><span>Expenses</span><b>₹350</b></div><div class="li"><span>Saved</span><b>₹650</b></div></div></div></div>
+</section>
+
+<section><h2>Keep your day in your words</h2><p>A daily journal for your thoughts and plans.</p><div class="box">Finished the algebra chapter today. Tomorrow I will revise motion and go for a walk.</div></section>
+
+<section><h2>Know where your money goes</h2><p>Track what you receive, spend and save.</p>
+<div class="box cells money"><div><small>Received</small><span class="n">₹1,000</span><small>this month</small></div><div><small>Spent</small><span class="n">₹350</span><small>35% of income</small></div><div><small>Balance</small><span class="n">₹650</span><small>saved</small></div></div><div class="two gap"><div class="box"><h3>Transactions</h3><div class="li"><span>Pocket money</span><b>+ ₹1,000</b></div><div class="li"><span>Books</span><b>− ₹250</b></div><div class="li"><span>Snacks</span><b>− ₹100</b></div></div><div class="box"><h3>Spending</h3><p>Books, 71%</p><div class="bar"><i style="width:71%"></i></div><p>Snacks, 29%</p><div class="bar"><i style="width:29%"></i></div></div></div></section>
+
+<section class="center"><h2>Your next study session can count.</h2><p>Download the app and log your first task today.</p><div class="row"><a class="btn solid" href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal.apk">Download for Android</a><a class="btn" href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal-setup.exe">Download for PC</a></div></section>
+</main>
+<footer><span>© 2026 Raatkril Study Journal</span><div class="flinks"><a href="support.html">Support</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="data-deletion.html">Data Deletion</a></div></footer>
+</div>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+function month(m){
+ const c=$('#cal');c.innerHTML=['M','T','W','T','F','S','S'].map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(m==11?1:6);
+ for(let d=1;d<=(m==11?31:30);d++){const h=m==11&&d>22?0:(d*7+m)%6,b=document.createElement('button');b.textContent=d;b.dataset.h=h;
+  b.onclick=()=>$('#day').textContent=`${d} ${m==11?'December':'November'}: ${h} hours studied`;c.append(b)}
+ $('#day').textContent='Choose a day to see its study hours.';
+}
+all('[data-m]').forEach(b=>b.onclick=()=>{all('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));month(+b.dataset.m)});month(11);
+const cell=(el,date,h,text)=>{const b=document.createElement('button');b.dataset.h=h;b.textContent=text;b.setAttribute('aria-label',`${date}, ${h} hours`);b.onclick=()=>$('#day').textContent=`${date}: ${h} hours studied`;el.append(b)};
+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach((n,i)=>cell($('#v-week'),`${14+i} December`,((14+i)*7+11)%6,n));
+$('#v-year').innerHTML='<span></span>'.repeat(3);
+['January','February','March','April','May','June','July','August','September','October','November','December'].forEach((n,m)=>{for(let d=1;d<=new Date(2026,m+1,0).getDate();d++)cell($('#v-year'),`${d} ${n}`,m==11&&d>22?0:(d*7+m)%6,'')});
+const hint={week:'14 to 20 December. Choose a day.',mon:'Choose a day to see its study hours.',year:'2026, January to December. Choose a day.'};
+all('[data-view]').forEach(b=>b.onclick=()=>{all('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));['week','mon','year'].forEach(v=>$('#v-'+v).hidden=v!==b.dataset.view);$('#day').textContent=hint[b.dataset.view]});
+$('#chart').innerHTML=Array.from({length:31},(_,i)=>`<i style="height:${i<22?((i+6)%6)*20:0}%"></i>`).join('');
+all('.sync').forEach(c=>c.onchange=()=>all('.sync').forEach(o=>o.checked=c.checked));
+const cv=$('#screen'),g=cv.getContext('2d');
+const R=(c,x,y,w,h,r=0)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()},C=(c,x,y,r)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const P=(c,d)=>{g.fillStyle=c;g.fill(new Path2D(d))},L=(c,w,d)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(new Path2D(d))};
+const mix=(a,b,t)=>`rgb(${a.map((v,i)=>v+(b[i]-v)*t|0)})`;
+function scene(p){
+ const a=p*300,n=Math.min(1,p*1.4),br=Math.sin(a*.15)*1.5,nod=Math.sin(a*.08)*.025,wx=Math.sin(a*.22)*7;
+ R('#17141c',0,0,960,540);
+ g.save();g.beginPath();g.rect(230,40,660,350);g.clip();
+ const sky=g.createLinearGradient(0,40,0,390);sky.addColorStop(0,mix([92,128,178],[10,14,36],n));sky.addColorStop(.65,mix([236,170,140],[36,38,76],n));sky.addColorStop(1,mix([255,205,140],[86,58,92],n));R(sky,70,40,820,350);
+ C(mix([255,232,180],[222,228,255],n),640+p*170,250-Math.sin(p*3.14)*170,17);
+ for(let i=0;i<5;i++){const x=(i*233+p*700)%1100-100;g.fillStyle='#ffffff12';g.beginPath();g.ellipse(x,95+(i*47)%110,85,11,0,0,7);g.fill()}
+ for(let i=0;i<16;i++){const x=70+i*54,h=60+(i*67)%105;R(mix([105,88,112],[17,17,34],n),x,390-h,50,h);
+  for(let k=0;k<12;k++)if(((i*7+k*13)%17)/17<p*.75)R('#ffd38acc',x+9+(k%3)*13,398-h+(k/3|0)*19,5,8)}
+ g.restore();
+ for(const x of [230,450,670,890])R('#0f0d14',x-5,40,10,350);R('#0f0d14',225,35,670,10);R('#0f0d14',215,386,690,14,3);
+ C('#0b0a10',122,135,76);C('#efe6d6',122,135,68);
+ for(let k=0;k<12;k++){const q=k*Math.PI/6;C('#241b1d',122+Math.sin(q)*56,135-Math.cos(q)*56,k%3?2:4)}
+ for(const [turn,len,w] of [[(5+p*2.75)/12,32,7],[p*2.75,52,4]]){const q=turn*Math.PI*2;L('#17141c',w,`M122 135 L${122+Math.sin(q)*len} ${135-Math.cos(q)*len}`)}
+ C('#ff4d3d',122,135,6);
+ R('#2c2024',0,405,960,135);R('#4a3430',0,400,960,9);
+ let l=g.createLinearGradient(0,265,0,410);l.addColorStop(0,`rgba(255,205,130,${.25+n*.25})`);l.addColorStop(1,'rgba(255,205,130,0)');
+ P(l,'M680 270 L748 270 L815 410 L610 410 Z');
+ l=g.createRadialGradient(712,400,5,712,400,230);l.addColorStop(0,`rgba(255,184,100,${.25+n*.4})`);l.addColorStop(1,'rgba(255,184,100,0)');g.fillStyle=l;g.fillRect(0,0,960,540);
+ R('#17131a',752,394,76,12,6);L('#17131a',7,'M790 394 C808 330 800 250 748 232 C734 228 722 232 716 242');
+ P('#d8a657','M672 272 C674 240 696 232 716 232 C740 232 756 248 756 272 Z');P('#fff0c8','M672 272 Q714 284 756 272 Z');
+ R('#8c4b45',150,386,118,15,3);R('#4f6b5c',160,372,100,14,3);R('#c2a15a',154,359,108,13,3);
+ R('#e8e2d8',300,368,34,36,8);L('#e8e2d8',5,'M332 377 q17 8 0 19');
+ for(let k=0;k<3;k++)L('#ffffff26',2,`M${308+k*9} 358 q${Math.sin(a*.25+k)*6} -14 0 -28`);
+ P('#f1e8d6','M575 401 L590 390 L668 390 L660 401 Z');
+ g.save();g.translate(0,br);
+ P('#31405c','M338 560 C342 440 352 374 420 350 C445 342 455 336 458 318 L522 318 C525 336 535 342 560 350 C628 374 638 440 642 560 Z');
+ L('#283450',5,`M392 ${430+wx*.3} Q378 480 384 540`);L('#283450',5,`M588 ${430+wx} Q602 480 596 540`);
+ P('#283450','M428 350 C440 392 540 392 552 350 C525 366 455 366 428 350 Z');
+ g.save();g.translate(490,300);g.rotate(nod);
+ C('#b9835f',-49,-22,11);C('#b9835f',49,-22,11);
+ P('#241a18','M-50 -30 C-54 -92 54 -92 50 -30 C50 8 28 34 0 34 C-28 34 -50 8 -50 -30 Z');
+ L('#e9e4da',9,'M-56 -30 C-60 -108 60 -108 56 -30');R('#e9e4da',-68,-42,20,42,10);R('#e9e4da',48,-42,20,42,10);
+ g.restore();
+ L('#ffc47a55',3,'M522 322 C528 340 545 345 562 352 C610 371 628 412 636 470');
+ g.restore();
+ R('#14111a',392,432,196,130,34);R('#231e2a',406,446,168,110,24);
+ const t=p*9900;g.fillStyle='#ffffffdd';g.font='500 20px Inter,sans-serif';g.fillText([t/3600,t%3600/60,t%60].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':'),804,510);
+ C('#ff4d3d',786,503,6);R('#fff2',70,501,660,3,2);R('#fffc',70,501,660*p,3,2);
+}
+let p=.12,last,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function frame(t){if(playing&&last)p=(p+(t-last)/24000)%1;last=t;scene(p);requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+cv.onclick=()=>playing=!playing;
+$('#vid').onloadeddata=()=>{$('#vid').hidden=false;$('#screen').hidden=true};
+document.addEventListener('click',e=>{if(!$('#get').contains(e.target))$('#get').open=false});
+</script>
+</body>
+</html>
