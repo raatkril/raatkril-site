@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@raatkril</title>
   <meta name="description" content="@raatkril">
-  <!-- No favicon on the main minimal page -->
   <link rel="icon" href="data:,">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,8 +14,8 @@
       --bg: #000000;
       --surface: #0b0b0d;
       --surface-hover: #141418;
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.2);
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.22);
       --text: #f4f4f5;
       --muted: #8a8a93;
     }
@@ -46,15 +45,15 @@
       background: var(--bg);
     }
 
-    /* Compact corner three-dash menu button */
+    /* Tiny three-dash menu button */
     .menu-btn {
       position: fixed;
-      top: 20px;
-      right: 20px;
+      top: 18px;
+      right: 18px;
       z-index: 60;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       border: 1px solid var(--line);
       background: #070709;
       color: var(--text);
@@ -62,9 +61,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3.5px;
       cursor: pointer;
-      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
 
     .menu-btn:hover {
@@ -73,29 +72,29 @@
     }
 
     .menu-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.94);
     }
 
     .menu-btn span {
       display: block;
-      width: 15px;
-      height: 1.6px;
+      width: 14px;
+      height: 1.5px;
       background: currentColor;
       border-radius: 2px;
-      transition: transform 0.2s ease, opacity 0.16s ease;
+      transition: transform 0.18s ease, opacity 0.14s ease;
     }
 
     .menu-btn[aria-expanded="true"] span:nth-child(1) {
-      transform: translateY(5.6px) rotate(45deg);
+      transform: translateY(5px) rotate(45deg);
     }
     .menu-btn[aria-expanded="true"] span:nth-child(2) {
       opacity: 0;
     }
     .menu-btn[aria-expanded="true"] span:nth-child(3) {
-      transform: translateY(-5.6px) rotate(-45deg);
+      transform: translateY(-5px) rotate(-45deg);
     }
 
-    /* Subtle click-outside backdrop */
+    /* Click-outside backdrop */
     .backdrop {
       position: fixed;
       inset: 0;
@@ -108,26 +107,27 @@
       pointer-events: auto;
     }
 
-    /* Small, clean dropdown menu */
+    /* Ultra-compact dropdown menu */
     .menu-pop {
       position: fixed;
-      top: 66px;
-      right: 20px;
+      top: 58px;
+      right: 18px;
       z-index: 55;
-      width: 224px;
+      min-width: 148px;
+      max-width: 230px;
       background: #09090b;
       border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 8px;
+      border-radius: 12px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 4px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.9);
       opacity: 0;
-      transform: translateY(-6px) scale(0.97);
+      transform: translateY(-5px) scale(0.97);
       transform-origin: top right;
       pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      transition: opacity 0.15s ease, transform 0.15s ease;
     }
 
     .menu-pop.open {
@@ -136,75 +136,84 @@
       pointer-events: auto;
     }
 
-    .menu-lbl {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 6px 8px 2px;
+    .menu-pop button.app-trigger {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease;
     }
 
-    .menu-pop a {
+    .menu-pop button.app-trigger:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Sub-menu shown after clicking "Study Journal" */
+    .app-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px;
+      width: 212px;
+    }
+
+    .app-panel.open {
+      display: flex;
+    }
+
+    .app-note {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      padding: 2px 4px 4px;
+    }
+
+    .app-panel a {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 8px 10px;
-      border-radius: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #111114;
       color: var(--text);
       text-decoration: none;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 500;
-      transition: background 0.14s ease, color 0.14s ease;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
 
-    .menu-pop a:hover {
-      background: var(--surface-hover);
+    .app-panel a:hover {
+      background: #1a1a1f;
+      border-color: var(--line-strong);
     }
 
-    .menu-pop a.app-link {
-      background: #ffffff;
-      color: #000000;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .menu-pop a.app-link:hover {
-      background: #e4e4e7;
-    }
-
-    .menu-pop a .tag {
+    .app-panel a .tag {
       font-size: 11px;
       color: var(--muted);
       font-weight: 400;
     }
 
-    .menu-pop a.app-link .tag {
-      color: #3f3f46;
-    }
-
-    .menu-div {
-      height: 1px;
-      background: var(--line);
-      margin: 4px 2px;
-    }
-
-    .menu-foot {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2px 10px;
-      padding: 4px 8px 2px;
-    }
-
-    .menu-foot a {
-      padding: 2px 0;
-      font-size: 11px;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .menu-foot a:hover {
+    .back-btn {
+      align-self: flex-start;
+      border: 0;
       background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    .back-btn:hover {
       color: var(--text);
     }
 
@@ -226,8 +235,16 @@
       color: #ffffff;
     }
 
+    .tagline {
+      margin-top: 14px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 340px;
+    }
+
     .links {
-      margin-top: 54px;
+      margin-top: 52px;
       width: 100%;
       max-width: 300px;
       display: flex;
@@ -288,33 +305,28 @@
 
   <div class="backdrop" id="backdrop"></div>
 
-  <!-- Compact dropdown menu -->
+  <!-- Tiny dropdown menu: only Study Journal -> note + downloads -->
   <nav class="menu-pop" id="menuPop" aria-hidden="true">
-    <a href="study-journal.html" class="app-link">
-      <span>Study Journal</span>
-      <span class="tag">↗</span>
-    </a>
-    <div class="menu-lbl">Download App</div>
-    <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal-setup.exe">
-      <span>Windows</span>
-      <span class="tag">.exe</span>
-    </a>
-    <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal.apk">
-      <span>Android</span>
-      <span class="tag">.apk</span>
-    </a>
-    <div class="menu-div"></div>
-    <div class="menu-foot">
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="support.html">Support</a>
-      <a href="data-deletion.html">Data</a>
+    <button type="button" class="app-trigger" id="appTrigger">Study Journal</button>
+
+    <div class="app-panel" id="appPanel">
+      <button type="button" class="back-btn" id="backBtn">← Back</button>
+      <p class="app-note">btw i make this app download at your own risk.</p>
+      <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal-setup.exe">
+        <span>Windows</span>
+        <span class="tag">.exe</span>
+      </a>
+      <a href="https://github.com/raatkril/raatkril-site/releases/latest/download/raatkril-journal.apk">
+        <span>Android</span>
+        <span class="tag">.apk</span>
+      </a>
     </div>
   </nav>
 
   <!-- Main minimal page (edit text and links below anytime) -->
   <main>
     <h1>@raatkril</h1>
+    <p class="tagline">BWAhahhaha it feels cool to put your own website in bio.</p>
 
     <div class="links">
       <a class="link-card" href="mailto:contact@raatkril.in">
@@ -342,17 +354,31 @@
     const menuBtn = document.getElementById("menuBtn");
     const menuPop = document.getElementById("menuPop");
     const backdrop = document.getElementById("backdrop");
+    const appTrigger = document.getElementById("appTrigger");
+    const appPanel = document.getElementById("appPanel");
+    const backBtn = document.getElementById("backBtn");
+
+    function showRoot() {
+      appTrigger.hidden = false;
+      appPanel.classList.remove("open");
+    }
 
     function setOpen(open) {
       menuBtn.setAttribute("aria-expanded", String(open));
       menuPop.classList.toggle("open", open);
       menuPop.setAttribute("aria-hidden", String(!open));
       backdrop.classList.toggle("open", open);
+      if (!open) showRoot();
     }
 
     menuBtn.addEventListener("click", () => {
       setOpen(!menuPop.classList.contains("open"));
     });
+    appTrigger.addEventListener("click", () => {
+      appTrigger.hidden = true;
+      appPanel.classList.add("open");
+    });
+    backBtn.addEventListener("click", showRoot);
     backdrop.addEventListener("click", () => setOpen(false));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") setOpen(false);
