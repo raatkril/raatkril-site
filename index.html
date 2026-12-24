@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Mitron Dispatch — Mutasim (@iam_mutasim) | Modi &amp; BJP Fan Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Fullscreen Instagram Story Viewer -->
+  <div id="story-modal" class="story-modal" role="dialog" aria-modal="true" aria-label="Instagram Story viewer">
+    <div class="story-phone">
+      <div class="story-bars" id="story-bars"></div>
+      <div class="story-head">
+        <div class="story-user">
+          <img src="assets/mutassim-now-cropped.jpg" alt="iam_mutasim" />
+          <strong>iam_mutasim</strong>
+          <span id="story-time">2h</span>
+        </div>
+        <button type="button" id="story-close" class="story-close" aria-label="Close story">✕</button>
+      </div>
+      <div class="story-media-wrap">
+        <img id="story-img" src="" alt="Story" />
+        <div class="story-caption" id="story-caption"></div>
+        <button type="button" class="story-tap story-prev" id="story-prev" aria-label="Previous story"></button>
+        <button type="button" class="story-tap story-next" id="story-next" aria-label="Next story"></button>
+      </div>
+      <div class="story-foot">
+        <div class="story-reply-fake">Reply to iam_mutasim...</div>
+        <button type="button" id="story-like-btn" class="story-heart" aria-label="Like story">♡</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Tricolor Accent Line -->
+  <div class="top-stripe" aria-hidden="true">
+    <span class="s-org"></span><span class="s-wht"></span><span class="s-grn"></span>
+  </div>
+
+  <!-- Clean Instagram-Style Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <!-- Upgraded Tricolor Medallion Crest Logo -->
+        <svg class="brand-svg" viewBox="0 0 44 44" width="38" height="38" aria-hidden="true">
+          <defs>
+            <linearGradient id="triRing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ff6719"/>
+              <stop offset="50%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#138808"/>
+            </linearGradient>
+          </defs>
+          <circle cx="22" cy="22" r="20.5" fill="url(#triRing)"/>
+          <circle cx="22" cy="22" r="17.5" fill="#0d1528"/>
+          <path d="M22 9 C18.5 14 18.5 19.5 22 24 C25.5 19.5 25.5 14 22 9 Z" fill="#ff7a1a"/>
+          <path d="M12.5 16.5 C13.5 22 17 25 22 26 C20.8 20.8 17 17.6 12.5 16.5 Z" fill="#fff"/>
+          <path d="M31.5 16.5 C30.5 22 27 25 22 26 C23.2 20.8 27 17.6 31.5 16.5 Z" fill="#fff"/>
+          <circle cx="22" cy="30.5" r="2" fill="#facc15"/>
+        </svg>
+        <div class="brand-copy">
+          <strong>The Mitron Dispatch</strong>
+          <small>Modi &amp; BJP Fan Archive</small>
+        </div>
+      </a>
+
+      <nav class="nav" id="nav-menu" aria-label="Main navigation">
+        <a href="#ig-feed">Feed</a>
+        <a href="#dms">DMs</a>
+        <a href="#audio">Sounds</a>
+        <a href="#white-shirt">Memes</a>
+        <a href="#routine">Routine</a>
+        <a href="#quiz">Quiz</a>
+        <a href="#excuses">Excuses</a>
+      </nav>
+
+      <div class="top-right">
+        <a href="https://www.instagram.com/iam_mutasim/" target="_blank" rel="noopener noreferrer" class="ig-top-btn">
+          @iam_mutasim
+        </a>
+        <button type="button" id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: Clean, Instantly Funny Instagram Profile Mockup -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="hero-pill">Unofficial Fan Archive &nbsp;•&nbsp; Day 412 Waiting For A Reply</div>
+
+          <h1 class="hero-title">
+            Mutasim really wants <span>@narendramodi</span> to reply.
+          </h1>
+
+          <p class="hero-sub">
+            Every morning, every reel, every BJP post — <strong>@iam_mutasim</strong> is already in the likes before his friends wake up. Below is the evidence: posts he liked, comments he left, and DMs that are still sitting on <em>Sent</em>.
+          </p>
+
+          <div class="hero-btns">
+            <a href="#dms" class="btn btn-primary">Read Unseen DMs</a>
+            <a href="#ig-feed" class="btn btn-outline">See Liked Posts</a>
+            <button type="button" id="copy-handle" class="btn btn-light">Copy @iam_mutasim</button>
+          </div>
+
+          <div class="hero-chips">
+            <span>Modi Ji #1 Fan</span>
+            <span>BJP Fan Club</span>
+            <span>Aura Farming</span>
+            <span>Melodi Edits</span>
+            <span>Zero Replies</span>
+          </div>
+        </div>
+
+        <!-- Real Instagram Profile Card for @iam_mutasim -->
+        <aside class="ig-profile-card">
+          <div class="ig-prof-top">
+            <button type="button" class="story-ring story-trigger" data-story="0" aria-label="Open Mutasim's story">
+              <img src="assets/mutassim-now-cropped.jpg" alt="Mutasim (@iam_mutasim) profile photo" />
+              <span class="note-bubble">Day 412 😭</span>
+            </button>
+            <div class="ig-prof-right">
+              <div class="ig-username-row">
+                <strong>iam_mutasim</strong>
+                <span class="ig-badge-dot" title="Verified by friends">✓</span>
+              </div>
+              <div class="ig-stats">
+                <div><strong>1,428</strong><span>liked</span></div>
+                <div><strong>342</strong><span>DMs sent</span></div>
+                <div><strong>0</strong><span>replies</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ig-bio">
+            <strong>Mutasim</strong>
+            <p class="ig-cat">Fan Club President • Close Friends: @narendramodi</p>
+            <p>Modi Ji &amp; BJP supporter #1 • Ask Raatkril &amp; Umer</p>
+            <p>DMing <span>@narendramodi</span> daily until he replies (Day 412)</p>
+            <p>East or West, Modi Ji Best &nbsp;•&nbsp; Vande Mataram</p>
+            <a href="https://www.instagram.com/iam_mutasim/" target="_blank" rel="noopener noreferrer" class="ig-bio-link">
+              instagram.com/iam_mutasim
+            </a>
+          </div>
+
+          <div class="ig-prof-actions">
+            <button type="button" id="follow-btn" class="ig-btn ig-follow">Follow</button>
+            <a href="#dms" class="ig-btn ig-msg">Message</a>
+          </div>
+
+          <!-- Story Highlights Row -->
+          <div class="highlights">
+            <button type="button" class="hl story-trigger" data-story="0">
+              <div class="hl-ring"><img src="assets/post-lotus-chai.jpg" alt="BJP and chai highlight" /></div>
+              <span>BJP 2029</span>
+            </button>
+            <button type="button" class="hl story-trigger" data-story="1">
+              <div class="hl-ring"><img src="assets/post-aura-flight.jpg" alt="Aura farming highlight" /></div>
+              <span>Aura</span>
+            </button>
+            <button type="button" class="hl story-trigger" data-story="2">
+              <div class="hl-ring"><img src="assets/post-melodi-toffee.jpg" alt="Melodi edit highlight" /></div>
+              <span>Melodi</span>
+            </button>
+            <button type="button" class="hl story-trigger" data-story="3">
+              <div class="hl-ring"><img src="assets/meme-white-shirt-cropped.jpg" alt="Meme reaction highlight" /></div>
+              <span>Reactions</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INSTAGRAM POST FEED (Mutasim liking Modi & BJP posts!) -->
+    <section id="ig-feed" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Caught In The Likes &amp; Comments</h2>
+          <p>Tap the heart (or double-tap any photo), read @iam_mutasim’s comments, or add your own.</p>
+        </div>
+
+        <div class="feed-layout" id="ig-posts-container"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: AUTHENTIC INSTAGRAM DM INTERFACE -->
+    <section id="dms" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>Instagram DMs (All Unanswered)</h2>
+          <p>Switch between Mutasim’s DMs to <strong>@narendramodi</strong>, <strong>@bjp4india</strong>, and the boys’ group chat where everyone roasts him for it.</p>
+        </div>
+
+        <div class="ig-dm-shell">
+          <!-- Inbox Sidebar -->
+          <aside class="dm-sidebar" role="tablist" aria-label="Instagram DM threads">
+            <div class="dm-side-head">
+              <strong>iam_mutasim</strong>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </div>
+            <div class="dm-tab-lbl">Messages</div>
+
+            <button type="button" class="dm-thread active" data-thread="modi">
+              <div class="dm-av av-saffron">NM</div>
+              <div class="dm-meta">
+                <div class="dm-name-row"><strong>narendramodi</strong><span class="v-check">✓</span></div>
+                <small>Sent 2h ago • 0 replies</small>
+              </div>
+              <span class="dm-unread-dot" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="dm-thread" data-thread="bjp">
+              <div class="dm-av av-lotus">BJP</div>
+              <div class="dm-meta">
+                <div class="dm-name-row"><strong>bjp4india</strong><span class="v-check">✓</span></div>
+                <small>Sent 1d ago • Seen?</small>
+              </div>
+            </button>
+
+            <button type="button" class="dm-thread" data-thread="boys">
+              <div class="dm-av av-boys">
+                <img src="assets/mutassim-now-cropped.jpg" alt="Group chat avatar" />
+              </div>
+              <div class="dm-meta">
+                <div class="dm-name-row"><strong>Midnight Chai Boys</strong></div>
+                <small>Raatkril: bro stop texting him</small>
+              </div>
+            </button>
+          </aside>
+
+          <!-- Active IG DM Window -->
+          <div class="dm-window">
+            <div class="dm-header">
+              <div class="dm-h-left">
+                <svg class="dm-back" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                <div class="dm-av dm-av-sm av-saffron" id="dm-h-av">NM</div>
+                <div>
+                  <div class="dm-name-row">
+                    <strong id="dm-h-name">narendramodi</strong>
+                    <span class="v-check" id="dm-h-verify">✓</span>
+                  </div>
+                  <small id="dm-h-sub">Official account • Active on feed</small>
+                </div>
+              </div>
+              <div class="dm-h-icons" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+              </div>
+            </div>
+
+            <div class="dm-messages" id="dm-messages" aria-live="polite"></div>
+
+            <!-- Real Instagram Message Composer -->
+            <form class="dm-composer" id="dm-form">
+              <div class="dm-pill">
+                <button type="button" id="dm-meme-btn" class="dm-cam" title="Send white-shirt meme image" aria-label="Send meme image">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
+                <input type="text" id="dm-input" maxlength="140" placeholder="Message..." />
+                <button type="button" id="dm-random-btn" class="dm-random">Idea</button>
+                <button type="submit" class="dm-send">Send</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2B: SAVED AUDIO (USER-PROVIDED REELS SOUNDBOARD) -->
+    <section id="audio" class="section">
+      <div class="container">
+        <div class="audio-head-row">
+          <div class="section-head" style="margin-bottom:0">
+            <h2>Modi Soundboard (His Ringtone Playlist)</h2>
+            <p>10 clips Mutasim plays on full volume whenever Raatkril, Faizan, or Umer walk in. Tap any card to play.</p>
+          </div>
+          <div class="audio-top-btns">
+            <button type="button" id="audio-random-btn" class="btn btn-primary btn-sm">Play Random</button>
+            <button type="button" id="audio-stop-btn" class="btn btn-outline btn-sm">Stop All</button>
+          </div>
+        </div>
+
+        <div class="audio-grid" id="audio-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WHITE SHIRT MEME SPOTLIGHT + CHILDHOOD PHOTO -->
+    <section id="white-shirt" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>The Meme Collection</h2>
+          <p>Properly putting the white-shirt reaction meme to work (note: reaction meme image, not actually Mutasim) next to childhood proof.</p>
+        </div>
+
+        <div class="meme-pair">
+          <!-- Featured White Shirt Meme Card -->
+          <div class="meme-showcase">
+            <div class="meme-img-box">
+              <img src="assets/meme-white-shirt-cropped.jpg" alt="Classic white shirt reaction meme" />
+              <div class="meme-cap top" id="ws-top">WHEN MODI JI DROPS A 12-SEC</div>
+              <div class="meme-cap bot" id="ws-bot">SUMMIT WALK REEL WITH PHONK AUDIO</div>
+            </div>
+            <div class="meme-bar">
+              <div>
+                <strong>White Shirt Reaction Meme</strong>
+                <small>Classic internet meme image (not Mutasim) • Caption <span id="ws-idx">1</span>/6</small>
+              </div>
+              <div class="meme-bar-btns">
+                <button type="button" id="ws-next" class="btn btn-primary btn-sm">Next Caption</button>
+                <button type="button" id="ws-copy" class="btn btn-outline btn-sm">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Childhood Origin Card -->
+          <div class="child-showcase">
+            <div class="child-img-box">
+              <img src="assets/mutassim-child-cropped.jpg" alt="Childhood photo of Mutasim in striped beanie" />
+            </div>
+            <div class="meme-bar">
+              <div>
+                <strong>Mutasim (Childhood Photo)</strong>
+                <small>Proof he’s been waiting for a DM reply since day one.</small>
+              </div>
+              <span class="age-tag">Day 1</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real Internet Meme Templates Grid -->
+        <div class="internet-memes-grid">
+          <div class="tpl-card">
+            <div class="tpl-img tpl-drake">
+              <img src="assets/meme-drake-hotline-bling.jpg" alt="Drake Hotline Bling meme" />
+              <div class="drake-txt d-top">Replying to Raatkril’s text</div>
+              <div class="drake-txt d-bot">DMing @narendramodi Day 412</div>
+            </div>
+            <div class="tpl-cap"><strong>Hotline Bling</strong><span>Classic template</span></div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-img tpl-buttons">
+              <img src="assets/meme-two-buttons.jpg" alt="Two Buttons meme" />
+              <div class="tb-txt tb-l">Sleep at 11 PM</div>
+              <div class="tb-txt tb-r">BJP reels till 3 AM</div>
+              <div class="tb-bot">MUTASIM</div>
+            </div>
+            <div class="tpl-cap"><strong>Two Buttons</strong><span>Easy choice for him</span></div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-img tpl-bf">
+              <img src="assets/meme-distracted-boyfriend.jpg" alt="Distracted Boyfriend meme" />
+              <span class="bf-lbl bf-new">New summit edit</span>
+              <span class="bf-lbl bf-me">Mutasim</span>
+              <span class="bf-lbl bf-gf">Group chat</span>
+            </div>
+            <div class="tpl-cap"><strong>Distracted Boyfriend</strong><span>Every single night</span></div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-img tpl-brain">
+              <img src="assets/meme-expanding-brain.jpg" alt="Expanding Brain meme" />
+              <div class="br-col">
+                <div>Scrolling past</div>
+                <div>Liking one reel</div>
+                <div>Commenting “Modi Ji Best”</div>
+                <div>Sending white-shirt meme to @narendramodi</div>
+              </div>
+            </div>
+            <div class="tpl-cap"><strong>Expanding Brain</strong><span>Final level reached</span></div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-img tpl-uno">
+              <img src="assets/meme-uno-draw-25-cards.jpg" alt="UNO Draw 25 Cards meme" />
+              <div class="uno-card-txt">Stop DMing @narendramodi for 1 day</div>
+              <div class="uno-who">MUTASIM</div>
+            </div>
+            <div class="tpl-cap"><strong>UNO Draw 25</strong><span>Every single day</span></div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-img tpl-cmm">
+              <img src="assets/meme-change-my-mind.jpg" alt="Change My Mind meme" />
+              <div class="cmm-txt">East or West, Modi Ji Best.<br /><strong>Change my mind.</strong></div>
+            </div>
+            <div class="tpl-cap"><strong>Change My Mind</strong><span>Raatkril &amp; Umer tried</span></div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-img tpl-doge">
+              <img src="assets/meme-buff-doge-vs-cheems.jpg" alt="Buff Doge vs Cheems meme" />
+              <div class="dg-lbl dg-l">Mutasim after 412 days of 0 replies</div>
+              <div class="dg-lbl dg-r">Raatkril after 10 mins left on read</div>
+            </div>
+            <div class="tpl-cap"><strong>Buff Doge vs Cheems</strong><span>Unmatched patience</span></div>
+          </div>
+
+          <div class="tpl-card">
+            <div class="tpl-img tpl-skel">
+              <img src="assets/meme-waiting-skeleton.jpg" alt="Waiting Skeleton meme" />
+              <div class="sk-top">MUTASIM WAITING FOR</div>
+              <div class="sk-bot">@NARENDRAMODI TO OPEN DM #342</div>
+            </div>
+            <div class="tpl-cap"><strong>Waiting Skeleton</strong><span>Still online checking</span></div>
+          </div>
+        </div>
+
+        <!-- Wide Featured Sad Pablo Escobar Meme -->
+        <div class="tpl-card wide-meme">
+          <div class="tpl-img tpl-pablo">
+            <img src="assets/meme-sad-pablo-escobar.jpg" alt="Sad Pablo Escobar waiting meme" />
+            <div class="pb-cap">POV: Mutasim refreshing @narendramodi’s DM tab for the 40th time today</div>
+          </div>
+          <div class="tpl-cap"><strong>Sad Pablo Escobar</strong><span>Day 412 and counting</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TRENDING 2025–2026 TAGLINES (CLICK TO COPY) -->
+    <section id="taglines" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>Taglines Mutasim Uses Too Much</h2>
+          <p>Click any slogan to copy it straight to your clipboard.</p>
+        </div>
+
+        <div class="tagline-grid" id="tagline-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4B: A DAY IN MUTASIM'S LIFE -->
+    <section id="routine" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>A Day In Mutasim’s Life</h2>
+          <p>Exact daily schedule reported by Raatkril, Faizan, and Umer.</p>
+        </div>
+
+        <div class="routine-grid">
+          <div class="rt-card">
+            <span class="rt-time">07:00 AM</span>
+            <strong>Checks DM Requests</strong>
+            <p>Refreshes @narendramodi chat before even brushing his teeth. Still says <em>Sent</em>.</p>
+          </div>
+          <div class="rt-card">
+            <span class="rt-time">11:30 AM</span>
+            <strong>0.4-Second Like</strong>
+            <p>New BJP reel drops. Mutasim likes it before the caption finishes loading.</p>
+          </div>
+          <div class="rt-card">
+            <span class="rt-time">03:00 PM</span>
+            <strong>White Shirt Meme Drop</strong>
+            <p>Replies to Raatkril’s serious message with zero words — just the meme photo.</p>
+          </div>
+          <div class="rt-card">
+            <span class="rt-time">06:15 PM</span>
+            <strong>Cinema Hall Arrival</strong>
+            <p>Reaches 15 minutes early for the anthem while Faizan stands in the popcorn line.</p>
+          </div>
+          <div class="rt-card">
+            <span class="rt-time">08:00 PM</span>
+            <strong>Car Aux Takeover</strong>
+            <p>Hijacks Umer’s Bluetooth to blast <em>Waah Modiji Waah</em> and <em>Modi Modi (Kids)</em>.</p>
+          </div>
+          <div class="rt-card">
+            <span class="rt-time">02:30 AM</span>
+            <strong>Melodi Edit Marathon</strong>
+            <p>Watches 19 summit edits back to back, comments “Ek Paani Do Phool”, sleeps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4C: BIO EVOLUTION (2021 -> 2026) -->
+    <section id="bio-history" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>@iam_mutasim Bio Evolution</h2>
+          <p>How his Instagram bio slowly turned into a full-time fan page.</p>
+        </div>
+
+        <div class="bio-timeline">
+          <div class="bio-step">
+            <span class="bio-yr">2021</span>
+            <p>“Simple guy. Chai lover.”</p>
+          </div>
+          <div class="bio-step">
+            <span class="bio-yr">2023</span>
+            <p>“East or West, Modi Ji Best.”</p>
+          </div>
+          <div class="bio-step">
+            <span class="bio-yr">2024</span>
+            <p>“Abki Baar 400 Paar • BJP Fan Club”</p>
+          </div>
+          <div class="bio-step">
+            <span class="bio-yr">2025</span>
+            <p>“Melodi edit connoisseur • Aura farming”</p>
+          </div>
+          <div class="bio-step bio-now">
+            <span class="bio-yr">2026</span>
+            <p>“DMing @narendramodi daily till reply (Day 412)”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4D: QUICK MUTASIM QUIZ -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>How Well Do You Know @iam_mutasim?</h2>
+          <p>4-question quiz written by the Midnight Chai Boys.</p>
+        </div>
+
+        <div class="quiz-box">
+          <div id="qz-main">
+            <div class="qz-meta">
+              <span id="qz-step">Question 1 of 4</span>
+              <span id="qz-score-live">Score: 0</span>
+            </div>
+            <h3 id="qz-q"></h3>
+            <div class="qz-opts" id="qz-opts"></div>
+          </div>
+          <div id="qz-done" class="hidden">
+            <h3 id="qz-title"></h3>
+            <p id="qz-desc"></p>
+            <button type="button" id="qz-retry" class="btn btn-primary">Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: WHO IS THE BIGGEST FAN? COMPARISON -->
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Who Is The Biggest Fan?</h2>
+          <p>Friend-group comparison chart. Not even close.</p>
+        </div>
+
+        <div class="cmp-wrap">
+          <table class="cmp-table">
+            <thead>
+              <tr>
+                <th>Fan</th>
+                <th>Posts Liked</th>
+                <th>DMs Sent to @narendramodi</th>
+                <th>Replies Got</th>
+                <th>BJP Reels at 2 AM</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="cmp-champ">
+                <td>
+                  <div class="cmp-user">
+                    <img src="assets/mutassim-now-cropped.jpg" alt="Mutasim avatar" />
+                    <div><strong>Mutasim</strong><small>@iam_mutasim</small></div>
+                  </div>
+                </td>
+                <td>1,428</td>
+                <td>342</td>
+                <td>0 (still hopeful)</td>
+                <td>Every night</td>
+                <td><span class="v-pill v-win">#1 Fan</span></td>
+              </tr>
+              <tr>
+                <td><div class="cmp-user"><span class="u-av u-a">RK</span><div><strong>Raatkril</strong><small>Left chat twice</small></div></div></td>
+                <td>14</td>
+                <td>0</td>
+                <td>0</td>
+                <td>Accidentally</td>
+                <td><span class="v-pill">Casual</span></td>
+              </tr>
+              <tr>
+                <td><div class="cmp-user"><span class="u-av u-b">UM</span><div><strong>Umer</strong><small>Muted aux cord</small></div></div></td>
+                <td>6</td>
+                <td>0</td>
+                <td>0</td>
+                <td>Only Melodi edits</td>
+                <td><span class="v-pill">Normal</span></td>
+              </tr>
+              <tr>
+                <td><div class="cmp-user"><span class="u-av u-c">FZ</span><div><strong>Faizan</strong><small>Likes reels quietly</small></div></div></td>
+                <td>89</td>
+                <td>1 (“Hi sir”)</td>
+                <td>0</td>
+                <td>Asleep by 10 PM</td>
+                <td><span class="v-pill">Respectable</span></td>
+              </tr>
+              <tr>
+                <td><div class="cmp-user"><span class="u-av u-d">HZ</span><div><strong>Hamza</strong><small>Still waiting</small></div></div></td>
+                <td>22</td>
+                <td>0</td>
+                <td>0</td>
+                <td>1 reel a week</td>
+                <td><span class="v-pill">Rookie</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5B: MUTASIM'S EXCUSES & IG SAVED REELS -->
+    <section id="excuses" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mutasim’s Official Excuses</h2>
+          <p>Tap any question to see the exact reply @iam_mutasim gives Raatkril, Faizan, and Umer.</p>
+        </div>
+
+        <div class="excuse-grid">
+          <div class="excuse-list" id="excuse-list">
+            <button type="button" class="exc-item open">
+              <div class="exc-q">
+                <span>Why haven’t you replied to Raatkril for 2 days?</span>
+                <span class="exc-chev">+</span>
+              </div>
+              <div class="exc-a">“I was refreshing my @narendramodi DM request tab. Once I get even a single seen tick, I’ll reply to everyone.”</div>
+            </button>
+            <button type="button" class="exc-item">
+              <div class="exc-q">
+                <span>Why did you play a summit edit on Umer’s car aux?</span>
+                <span class="exc-chev">+</span>
+              </div>
+              <div class="exc-a">“That slow-mo plane landing + phonk drop has more aura than every sad song in Umer’s playlist.”</div>
+            </button>
+            <button type="button" class="exc-item">
+              <div class="exc-q">
+                <span>Why did you enter the movie hall 15 minutes early?</span>
+                <span class="exc-chev">+</span>
+              </div>
+              <div class="exc-a">“Can’t rush the anthem. Faizan can stand in the popcorn line while I lock posture.”</div>
+            </button>
+            <button type="button" class="exc-item">
+              <div class="exc-q">
+                <span>Why is your bio stuck on Day 412?</span>
+                <span class="exc-chev">+</span>
+              </div>
+              <div class="exc-a">“Consistency beats talent. One heart from @bjp4india or @narendramodi and the whole group chat goes silent.”</div>
+            </button>
+            <button type="button" class="exc-item">
+              <div class="exc-q">
+                <span>Why were you still online at 3:14 AM?</span>
+                <span class="exc-chev">+</span>
+              </div>
+              <div class="exc-a">“Clicked one Melodi edit before sleeping and ended up watching 19 in a row. Algorithm knows me too well.”</div>
+            </button>
+          </div>
+
+          <!-- IG-Style Live Poll Card -->
+          <div class="ig-poll-card">
+            <div class="ig-poll-head">
+              <img src="assets/mutassim-now-cropped.jpg" alt="iam_mutasim" />
+              <div>
+                <strong>iam_mutasim</strong>
+                <small>Story Poll • Closes never</small>
+              </div>
+            </div>
+            <h3 class="ig-poll-q">Will @narendramodi finally reply to my DM before Day 500?</h3>
+            <div class="ig-poll-opts" id="ig-poll-opts"></div>
+            <p class="ig-poll-foot" id="ig-poll-foot">184 votes • Tap to vote</p>
+          </div>
+        </div>
+
+        <!-- Recently Saved Reels Row (IG Collections Style) -->
+        <div class="saved-wrap">
+          <div class="saved-head">
+            <strong>Saved Reels by iam_mutasim</strong>
+            <span>Private collection • 94 items</span>
+          </div>
+          <div class="saved-grid">
+            <button type="button" class="reel-card reel-play" data-src="assets/audio/udta-hi-firu-ft-modi.mp3" data-title="Udta Hi Firu (ft. Modi)">
+              <img src="assets/post-aura-flight.jpg" alt="Summit aura reel" />
+              <div class="reel-overlay">
+                <span class="reel-tag">REEL • TAP TO PLAY</span>
+                <p>Plane landing aura farming (ft. Udta Hi Firu)</p>
+                <small>▶ 4.2M • Saved 14x</small>
+              </div>
+            </button>
+            <button type="button" class="reel-card reel-play" data-src="assets/audio/modi-ji-wah.mp3" data-title="Modi Ji Wah">
+              <img src="assets/post-melodi-toffee.jpg" alt="Melodi reel" />
+              <div class="reel-overlay">
+                <span class="reel-tag">REEL • TAP TO PLAY</span>
+                <p>Melody khaiye, khud jaan jaiye edit</p>
+                <small>▶ 8.9M • Saved 22x</small>
+              </div>
+            </button>
+            <button type="button" class="reel-card reel-play" data-src="assets/audio/modi-modi-modi-modi-kids.mp3" data-title="Modi Modi Modi (Kids Chant)">
+              <img src="assets/post-lotus-chai.jpg" alt="Chai and lotus reel" />
+              <div class="reel-overlay">
+                <span class="reel-tag">REEL • TAP TO PLAY</span>
+                <p>Morning chai + Abki Baar 400 Paar remix</p>
+                <small>▶ 2.7M • Saved 9x</small>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: FRIEND COMMENTS WALL -->
+    <section id="comments" class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <h2>Comments For @iam_mutasim</h2>
+          <p>Drop a funny comment below — saves locally in your browser.</p>
+        </div>
+
+        <div class="wall-wrap">
+          <form class="comment-form" id="wall-form">
+            <input type="text" id="w-name" maxlength="22" placeholder="Your username (e.g. raatkril)" required />
+            <input type="text" id="w-text" maxlength="160" placeholder="Add a comment for Mutasim..." required />
+            <button type="submit" class="btn btn-primary">Post</button>
+          </form>
+
+          <div class="ig-comment-list" id="wall-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>The Mitron Dispatch</strong>
+        <p>Unofficial parody fan website made for laughs featuring Mutasim (<a href="https://www.instagram.com/iam_mutasim/" target="_blank" rel="noopener noreferrer">@iam_mutasim</a>). Not affiliated with any government, political party, or Instagram. Plays the local audio clips supplied from your Desktop folder.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/iam_mutasim/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
