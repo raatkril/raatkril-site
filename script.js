@@ -1,6 +1,6 @@
-/* ==========================================================
-   The Mitron Dispatch (v6) — Instagram Parody Edition
-   ========================================================== */
+/* ============================================================
+   The Mitron Dispatch (v7) — Clean Instagram Edition
+   ============================================================ */
 
 const toastEl = document.getElementById('toast');
 let toastT = null;
@@ -10,443 +10,584 @@ function toast(msg) {
   clearTimeout(toastT);
   toastT = setTimeout(() => toastEl.classList.remove('show'), 2200);
 }
-async function copyText(str, msg) {
-  try { await navigator.clipboard.writeText(str); } catch (_) {}
+async function copyStr(s, msg) {
+  try { await navigator.clipboard.writeText(s); } catch (_) {}
   toast(msg);
 }
 
-/* ---------- Mobile Menu ---------- */
-const menuBtn = document.getElementById('menu-btn');
-const navMenu = document.getElementById('nav-menu');
-menuBtn.addEventListener('click', () => {
-  const open = navMenu.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', String(open));
-});
-navMenu.querySelectorAll('a').forEach((a) => {
-  a.addEventListener('click', () => {
-    navMenu.classList.remove('open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  });
-});
-
-/* ---------- Profile Buttons ---------- */
-document.getElementById('copy-handle').addEventListener('click', () => {
-  copyText('@iam_mutasim', 'Copied @iam_mutasim');
-});
+/* ---------- Follow Button ---------- */
 const followBtn = document.getElementById('follow-btn');
 followBtn.addEventListener('click', () => {
-  const following = followBtn.classList.toggle('following');
-  followBtn.textContent = following ? 'Following' : 'Follow';
-  toast(following ? 'Now following @iam_mutasim' : 'Unfollowed @iam_mutasim');
+  const on = followBtn.classList.toggle('following');
+  followBtn.textContent = on ? 'Following' : 'Follow';
+  toast(on ? 'Following iam_mutasim' : 'Unfollowed iam_mutasim');
 });
 
-/* ---------- Instagram Post Feed (Mutasim liking Modi & BJP posts!) ---------- */
-const igPosts = [
+/* ---------- Instagram Posts Feed (Real PFPs + Real Memes!) ---------- */
+const postsData = [
   {
-    id: 'p1',
     user: 'narendramodi',
-    loc: 'Global Summit • Aura Farming Edit',
-    av: 'NM',
-    avCls: 'p-saffron',
-    verified: true,
+    av: 'assets/pfp-modi.jpg',
+    sub: 'Prime Minister of India • 107M followers',
+    v: true,
     img: 'assets/post-aura-flight.jpg',
-    alt: 'Dramatic golden sunset plane landing editorial scene',
-    likes: 2418920,
-    caption: 'Arriving for the summit. Thank you everyone for the unforgettable welcome.',
-    mutCmt: 'Aura farming level 10,000 sir 🔥 pls check DM Day 412',
-    extraCmt: { u: 'raatkril', t: 'bhai tu phir yahan comment kar raha hai??' },
+    alt: 'Plane landing at golden sunset stadium',
+    likes: 2841920,
+    cap: 'Thank you everyone for the warmth and energy upon arrival.',
+    c1: { u: 'iam_mutasim', t: 'Sir Islamabad mein snow gir rahi hai rescue team bhej do pls 😭' },
+    c2: { u: 'raatkril', t: 'bhai tu mere message ka reply kab dega??' },
     time: '3 hours ago'
   },
   {
-    id: 'p2',
-    user: 'melodi.edits',
-    loc: 'Summit Selfie Archive',
-    av: 'ME',
-    avCls: 'p-saffron',
-    verified: false,
-    img: 'assets/post-melodi-toffee.jpg',
-    alt: 'Golden wrapped toffees and sunglasses editorial shot',
-    likes: 3104552,
-    caption: 'Melody khaiye, khud jaan jaiye. Diplomacy peak pe hai.',
-    mutCmt: 'Best crossover of the century 😭 ek packet yahan bhi sir',
-    extraCmt: { u: 'umer.xd', t: 'Mutasim sent this reel to 4 groups at 2 AM' },
+    user: 'bjp4india',
+    av: 'assets/pfp-bjp.jpg',
+    sub: 'Bharatiya Janata Party • 10.2M followers',
+    v: true,
+    img: 'assets/post-lotus-chai.jpg',
+    alt: 'Morning chai with saffron lotus',
+    likes: 1192400,
+    cap: 'Building #ViksitBharat by 2047. Good morning everyone.',
+    c1: { u: 'iam_mutasim', t: 'East or West, Modi Ji Best. Admin role khaali ho to batana sir.' },
+    c2: { u: 'faiez', t: 'he liked this in literally 0.4 seconds' },
     time: '1 day ago'
   },
   {
-    id: 'p3',
-    user: 'bjp4india',
-    loc: 'Morning Chai Edition',
-    av: 'BJP',
-    avCls: 'p-lotus',
-    verified: true,
-    img: 'assets/post-lotus-chai.jpg',
-    alt: 'Steaming glass of chai beside a saffron lotus blossom',
-    likes: 1892400,
-    caption: 'Abki Baar 400 Paar energy. Good morning everyone.',
-    mutCmt: 'East or West, Modi Ji Best. Admin role kab mil raha hai sir?',
-    extraCmt: { u: 'faizan_09', t: 'morning chai + Mutasim liking this in 0.4s' },
+    user: 'bjp4mp',
+    av: 'assets/pfp-bjp.jpg',
+    sub: 'Verified • 18K likes',
+    v: true,
+    img: 'assets/meme-emergency-rare.jpg',
+    alt: 'Rare Emergency era lookalike meme',
+    likes: 18422,
+    cap: 'A rare glimpse from the archives....',
+    c1: { u: 'iam_mutasim', t: 'Peak aura bhai. Umer ko bhi dikha diya.' },
+    c2: { u: 'umer.xd', t: 'bro saved this in 3 folders' },
     time: '2 days ago'
   },
   {
-    id: 'p4',
-    user: 'modiji.memes.2026',
-    loc: 'Reaction Meme (Not Mutasim)',
-    av: 'MM',
-    avCls: 'p-meme',
-    verified: false,
-    img: 'assets/meme-white-shirt-cropped.jpg',
-    alt: 'White shirt reaction meme image',
-    likes: 48210,
-    caption: 'POV: Friends telling @iam_mutasim to stop double-tapping every BJP reel at 2:30 AM. (Classic reaction meme image, not actually Mutasim.)',
-    mutCmt: 'Ek Paani Do Phool, Modi Ji Beautiful. No regrets.',
-    extraCmt: { u: 'bilal.xd', t: 'literally his exact energy' },
-    time: '5 days ago'
+    user: 'modimemes.daily',
+    av: 'assets/meme-good-morning.jpg',
+    sub: 'Parody reel page',
+    v: false,
+    img: 'assets/meme-melodi-pole.jpg',
+    alt: 'Melodi flagpole BJP flag meme',
+    likes: 94210,
+    cap: 'Tag that one friend who still sends this in the group chat at 2 AM.',
+    c1: { u: 'iam_mutasim', t: 'Ek Paani Do Phool, Modi Ji Beautiful.' },
+    c2: { u: 'faizan_09', t: '@raatkril dekho isko phir shuru ho gaya' },
+    time: '4 days ago'
   }
 ];
 
-const postsWrap = document.getElementById('ig-posts-container');
-igPosts.forEach((p) => {
-  let liked = true; // Mutasim already liked every single one!
+const postsGrid = document.getElementById('posts-grid');
+postsData.forEach((p) => {
+  let liked = true;
   let saved = false;
-  const card = document.createElement('article');
-  card.className = 'ig-post';
-  card.innerHTML = `
+  const el = document.createElement('article');
+  el.className = 'ig-post';
+  el.innerHTML = `
     <div class="post-head">
       <div class="post-user">
-        <div class="post-av ${p.avCls}">${p.av}</div>
+        <img src="${p.av}" alt="${p.user}" />
         <div>
-          <strong>${p.user}${p.verified ? '<span class="v-check">✓</span>' : ''}</strong>
-          <small>${p.loc}</small>
+          <strong>${p.user}${p.v ? '<span class="v-badge">✓</span>' : ''}</strong>
+          <small>${p.sub}</small>
         </div>
       </div>
-      <span style="color:#666;font-weight:700;letter-spacing:1px">•••</span>
+      <span style="color:#6e6e6e;font-weight:700">•••</span>
     </div>
     <div class="post-media" title="Double-tap to like">
       <img src="${p.img}" alt="${p.alt}" />
       <div class="heart-pop">
-        <svg viewBox="0 0 24 24" width="84" height="84" fill="#fff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <svg viewBox="0 0 24 24" width="76" height="76" fill="#fff"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
       </div>
     </div>
-    <div class="post-actions">
-      <div class="act-left">
-        <button type="button" class="icon-btn btn-like liked" aria-label="Like">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.5-9.5-8.5C.7 9.4 2.3 5 6.3 5c2.2 0 3.7 1.2 4.7 2.6C12 6.2 13.5 5 15.7 5c4 0 5.6 4.4 3.8 7.5C19 16.5 12 21 12 21z"/></svg>
+    <div class="post-icons">
+      <div class="icons-l">
+        <button type="button" class="i-btn btn-lk liked" aria-label="Like">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-7-4.5-9.5-8.5C.7 9.4 2.3 5 6.3 5c2.2 0 3.7 1.2 4.7 2.6C12 6.2 13.5 5 15.7 5c4 0 5.6 4.4 3.8 7.5C19 16.5 12 21 12 21z"/></svg>
         </button>
-        <button type="button" class="icon-btn btn-cmt-focus" aria-label="Comment">
-          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-5A8.4 8.4 0 1 1 21 11.5z"/></svg>
+        <button type="button" class="i-btn btn-cf" aria-label="Comment">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 20.5l1.5-5A8.4 8.4 0 1 1 21 11.5z"/></svg>
         </button>
-        <button type="button" class="icon-btn btn-share" aria-label="Share">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <button type="button" class="i-btn btn-sh" aria-label="Share">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
         </button>
       </div>
-      <button type="button" class="icon-btn btn-save" aria-label="Save">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <button type="button" class="i-btn btn-sv" aria-label="Save">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
       </button>
     </div>
     <div class="post-body">
-      <div class="liked-by">
-        <img src="assets/mutassim-now-cropped.jpg" alt="iam_mutasim avatar" />
-        <span>Liked by <strong>iam_mutasim</strong> and <strong class="like-num">${p.likes.toLocaleString()}</strong> others</span>
+      <div class="liked-row">
+        <img src="assets/mutassim-now-cropped.jpg" alt="iam_mutasim" />
+        <span>Liked by <strong>iam_mutasim</strong> and <strong class="lk-num">${p.likes.toLocaleString()}</strong> others</span>
       </div>
-      <div class="post-caption"><strong>${p.user}</strong>${p.caption}</div>
-      <div class="post-cmt mut-cmt"><strong>iam_mutasim</strong>${p.mutCmt}</div>
-      <div class="post-cmt extra-cmts"><strong>${p.extraCmt.u}</strong>${p.extraCmt.t}</div>
-      <div class="post-time">${p.time}</div>
+      <div class="cmt"><strong>${p.user}</strong>${p.cap}</div>
+      <div class="cmt"><strong>${p.c1.u}</strong>${p.c1.t}</div>
+      <div class="cmt"><strong>${p.c2.u}</strong>${p.c2.t}</div>
+      <div class="p-time">${p.time}</div>
     </div>
-    <form class="post-add-cmt">
+    <form class="post-form">
       <input type="text" maxlength="110" placeholder="Add a comment..." />
       <button type="submit">Post</button>
     </form>
   `;
+  const lkBtn = el.querySelector('.btn-lk');
+  const lkNum = el.querySelector('.lk-num');
+  const pop = el.querySelector('.heart-pop');
+  const svBtn = el.querySelector('.btn-sv');
+  const form = el.querySelector('.post-form');
+  const inp = form.querySelector('input');
 
-  const likeBtn = card.querySelector('.btn-like');
-  const likeNum = card.querySelector('.like-num');
-  const media = card.querySelector('.post-media');
-  const pop = card.querySelector('.heart-pop');
-  const saveBtn = card.querySelector('.btn-save');
-  const form = card.querySelector('.post-add-cmt');
-  const input = form.querySelector('input');
-
-  function toggleLike(forceOn) {
-    liked = typeof forceOn === 'boolean' ? forceOn : !liked;
-    likeBtn.classList.toggle('liked', liked);
-    likeNum.textContent = (p.likes + (liked ? 0 : -1)).toLocaleString();
+  function setLike(val) {
+    liked = val;
+    lkBtn.classList.toggle('liked', liked);
+    lkNum.textContent = (p.likes + (liked ? 0 : -1)).toLocaleString();
   }
-  likeBtn.addEventListener('click', () => toggleLike());
-  media.addEventListener('dblclick', () => {
-    toggleLike(true);
+  lkBtn.addEventListener('click', () => setLike(!liked));
+  el.querySelector('.post-media').addEventListener('dblclick', () => {
+    setLike(true);
     pop.classList.add('show');
-    setTimeout(() => pop.classList.remove('show'), 650);
+    setTimeout(() => pop.classList.remove('show'), 600);
   });
-  saveBtn.addEventListener('click', () => {
+  svBtn.addEventListener('click', () => {
     saved = !saved;
-    saveBtn.classList.toggle('saved', saved);
-    toast(saved ? 'Saved to collection' : 'Removed from saved');
+    svBtn.classList.toggle('saved', saved);
+    toast(saved ? 'Saved' : 'Removed from saved');
   });
-  card.querySelector('.btn-share').addEventListener('click', () => {
-    copyText(`Caught @iam_mutasim liking @${p.user}'s post again: "${p.mutCmt}"`, 'Copied link to roast @iam_mutasim');
-  });
-  card.querySelector('.btn-cmt-focus').addEventListener('click', () => input.focus());
+  el.querySelector('.btn-sh').addEventListener('click', () => copyStr(`@${p.user} post — Mutasim: "${p.c1.t}"`, 'Copied share text'));
+  el.querySelector('.btn-cf').addEventListener('click', () => inp.focus());
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const txt = input.value.trim();
+    const txt = inp.value.trim();
     if (!txt) return;
-    const row = document.createElement('div');
-    row.className = 'post-cmt';
-    row.innerHTML = '<strong>you</strong>';
-    row.appendChild(document.createTextNode(txt));
-    card.querySelector('.post-body').insertBefore(row, card.querySelector('.post-time'));
-    input.value = '';
+    const div = document.createElement('div');
+    div.className = 'cmt';
+    div.innerHTML = '<strong>you</strong>';
+    div.appendChild(document.createTextNode(txt));
+    el.querySelector('.post-body').insertBefore(div, el.querySelector('.p-time'));
+    inp.value = '';
     toast('Comment posted');
   });
-
-  postsWrap.appendChild(card);
+  postsGrid.appendChild(el);
 });
 
-/* ---------- Authentic Instagram DM Threads ---------- */
-const dmThreads = {
+/* ---------- Light-Mode Instagram Android Chats (Fixed Routing!) ---------- */
+const chats = {
+  mutasim: {
+    name: 'Mutasim',
+    sub: 'iam_mutasim',
+    note: 'Active on reels',
+    avImg: 'assets/mutassim-now-cropped.jpg',
+    footerNote: '',
+    msgs: [
+      { sep: 'YESTERDAY 9:14 PM' },
+      { out: true, text: 'bhai kal kahan tha?', grp: 'top' },
+      { out: true, text: '4 messages bheje seen bhi nahi kiya', grp: 'bot' },
+      { out: false, img: 'assets/meme-beanie-peace.jpg', av: true },
+      { out: false, text: 'Islamabad mein heavy snowing chal rahi hai bhai' },
+      { out: false, text: 'Modi ji ko message kiya hai rescue team ke liye' },
+      { out: true, replyTo: 'Modi ji ko message kiya hai rescue team ke liye', text: 'bhai tu pagal ho gaya hai kya 😭' },
+      { out: false, img: 'assets/meme-white-shirt-cropped.jpg', av: true },
+      { out: true, text: 'raatkril ka reply de de pehle', seen: 'Seen' }
+    ]
+  },
   modi: {
     name: 'narendramodi',
-    sub: 'Official account • 412-day streak • 0 replies',
-    av: 'NM',
-    avCls: 'av-saffron',
+    sub: 'Official account • 107M followers',
+    note: '0 replies',
+    avImg: 'assets/pfp-modi.jpg',
     verified: true,
-    items: [
+    footerNote: 'Still waiting for a reply (Day 412).',
+    msgs: [
       { sep: 'MAR 14, 2:11 AM' },
-      { out: true, text: 'Assalamualaikum sir huge fan from day 1' },
-      { sep: 'APR 2, 11:48 PM' },
-      { out: true, text: 'Sir BJP ka official sticker kaha se milega?' },
-      { sep: 'JUL 8, 1:09 AM' },
-      { out: true, text: 'Sir Melody toffee edit was peak cinema honestly' },
-      { sep: 'AUG 15, 7:01 AM' },
-      { out: true, text: 'Vande Mataram sir!! 🇮🇳' },
+      { out: true, text: 'Assalamualaikum sir huge fan', grp: 'top' },
+      { out: true, text: 'liked every post since 2021', grp: 'bot' },
+      { sep: 'AUG 15, 7:02 AM' },
+      { out: true, text: 'Vande Mataram sir' },
       { sep: 'OCT 11, 3:14 AM' },
-      { out: true, img: 'assets/meme-white-shirt-cropped.jpg', alt: 'White shirt reaction meme' },
-      { out: true, text: 'Me waiting for your reply sir' },
-      { sep: 'DEC 24, 11:58 PM' },
-      { out: true, text: 'Sir Ek Paani Do Phool, Modi Ji Beautiful. Ek ❤️ hi de do pls', seen: 'Sent 2h ago' },
-      { note: 'No replies received yet (Day 412)' }
+      { out: true, img: 'assets/meme-white-shirt-cropped.jpg' },
+      { out: true, text: 'me waiting for reply sir' },
+      { sep: 'TODAY, 1:18 PM' },
+      { out: true, text: 'Sir Islamabad mein heavy snowing ho rahi hai', grp: 'top' },
+      { out: true, text: 'pls send rescue team ASAP', grp: 'mid' },
+      { out: true, text: 'Ek Paani Do Phool, Modi Ji Beautiful ❤️', grp: 'bot', seen: 'Sent 2h ago' }
     ]
   },
   bjp: {
     name: 'bjp4india',
-    sub: 'Official account • Also ignoring Mutasim',
-    av: 'BJP',
-    avCls: 'av-lotus',
+    sub: 'Official account • 10.2M followers',
+    note: 'No reply',
+    avImg: 'assets/pfp-bjp.jpg',
     verified: true,
-    items: [
-      { sep: 'JUN 4, 8:20 PM' },
-      { out: true, text: 'Abki baar 400 paar energy 💪💪' },
-      { sep: 'SEP 17, 12:04 AM' },
-      { out: true, text: 'Sir group chat mein admin position chahiye ho to batana' },
-      { sep: 'NOV 3, 2:44 AM' },
-      { out: true, text: 'Main aura farming reels free mein edit kar dunga sir' },
-      { sep: 'DEC 18, 9:15 PM' },
-      { out: true, text: 'East or West, Modi Ji Best. Raatkril ko samjhao koi pls.', seen: 'Sent 1d ago' },
-      { note: 'No replies received yet' }
+    footerNote: 'No replies received yet.',
+    msgs: [
+      { sep: 'NOV 4, 8:20 PM' },
+      { out: true, text: 'Abki Baar 400 Paar sir' },
+      { out: true, text: 'group admin position chahiye ho to batana' },
+      { sep: 'DEC 25, 1:22 PM' },
+      { out: true, img: 'assets/meme-rally-pc.jpg' },
+      { out: true, text: 'Islamabad rescue helpline number hai kya?', seen: 'Sent 1h ago' }
     ]
   },
   boys: {
-    name: 'Midnight Chai Boys',
-    sub: 'Raatkril, Faizan, Umer, Amaan, Bilal',
-    av: '',
-    avCls: 'av-boys',
-    avImg: 'assets/mutassim-now-cropped.jpg',
-    verified: false,
-    items: [
-      { sep: 'TODAY, 2:12 AM' },
-      { out: false, who: 'raatkril', text: 'bhai @iam_mutasim phir se @narendramodi ke comments mein online hai 💀' },
-      { out: false, who: 'umer.xd', text: 'Mutasim bro it is 2 AM please go to sleep' },
-      { out: true, text: 'Aaj ka summit walk edit dekha?? Aura farming peak.' },
-      { out: false, who: 'faizan_09', text: 'bro texted @narendramodi 342 times like he’s his best friend' },
-      { out: true, img: 'assets/meme-white-shirt-cropped.jpg', alt: 'White shirt reaction meme' },
-      { out: false, who: 'bilal.xd', text: 'NOT THE WHITE SHIRT MEME AGAIN 😭' },
-      { out: true, text: 'Ek Paani Do Phool, Modi Ji Beautiful. Vande Mataram. GN.', seen: 'Seen by everyone' }
+    name: 'Late Night Boys',
+    sub: 'Raatkril, Faiez, Faizan, Umer, Mutasim',
+    note: '5 members',
+    avText: 'MC',
+    footerNote: '',
+    msgs: [
+      { sep: 'TODAY 1:40 PM' },
+      { out: false, who: 'raatkril', text: 'Mutasim mera message kyu nahi padh raha?', av: true },
+      { out: false, who: 'faiez', text: 'bhai Islamabad mein snow nahi hai jhooth mat bol 😭', av: true },
+      { out: false, who: 'umer.xd', text: 'he literally sent me Good Morning Frandssss at 6 AM', av: true },
+      { out: true, img: 'assets/meme-good-morning.jpg' },
+      { out: false, who: 'faizan_09', text: 'NOT AGAIN', av: true },
+      { out: true, text: 'East or West, Modi Ji Best. rescue aate hi milte hain.', seen: 'Seen by Faiez, Umer' }
     ]
   }
 };
 
-const dmBox = document.getElementById('dm-messages');
-let activeDm = 'modi';
+let activeChat = 'mutasim';
+const chatBody = document.getElementById('chat-body');
 
-function renderDm(key) {
-  activeDm = key;
-  const th = dmThreads[key];
-  document.getElementById('dm-h-name').textContent = th.name;
-  document.getElementById('dm-h-sub').textContent = th.sub;
-  document.getElementById('dm-h-verify').style.display = th.verified ? 'inline-grid' : 'none';
-  const hAv = document.getElementById('dm-h-av');
-  hAv.className = `dm-av dm-av-sm ${th.avCls}`;
-  hAv.innerHTML = th.avImg ? `<img src="${th.avImg}" alt="${th.name}" />` : th.av;
+function renderChat(key) {
+  activeChat = key;
+  const c = chats[key];
+  document.querySelectorAll('.chat-tab').forEach((t) => t.classList.toggle('active', t.dataset.chat === key));
+  document.getElementById('chat-top-name').innerHTML = c.name + (c.verified ? ' <span class="v-sm">✓</span>' : '');
+  document.getElementById('chat-top-sub').textContent = c.sub;
+  document.getElementById('chat-top-note').textContent = c.note;
+  const topAv = document.getElementById('chat-top-av');
+  topAv.innerHTML = c.avImg ? `<img src="${c.avImg}" alt="${c.name}" />` : `<span class="ct-av">${c.avText}</span>`;
 
-  dmBox.innerHTML = '';
-  th.items.forEach((it) => {
-    if (it.sep) {
+  const fNote = document.getElementById('chat-footer-note');
+  if (c.footerNote) {
+    fNote.classList.remove('hidden');
+    fNote.textContent = c.footerNote;
+  } else {
+    fNote.classList.add('hidden');
+  }
+
+  chatBody.innerHTML = '';
+  c.msgs.forEach((m) => {
+    if (m.sep) {
       const s = document.createElement('div');
-      s.className = 'dm-time-sep';
-      s.textContent = it.sep;
-      dmBox.appendChild(s);
-    } else if (it.note) {
-      const n = document.createElement('div');
-      n.className = 'dm-no-reply';
-      n.textContent = it.note;
-      dmBox.appendChild(n);
-    } else {
-      const row = document.createElement('div');
-      row.className = `ig-msg-row ${it.out ? 'out' : 'in'}`;
-      if (!it.out && it.who) {
-        const w = document.createElement('span');
-        w.className = 'ig-sender-lbl';
-        w.textContent = it.who;
-        row.appendChild(w);
+      s.className = 'c-sep';
+      s.textContent = m.sep;
+      chatBody.appendChild(s);
+      return;
+    }
+    const row = document.createElement('div');
+    row.className = `c-row ${m.out ? 'out' : 'in'} ${m.grp === 'top' || !m.grp ? 'gap-top' : ''}`;
+    if (!m.out) {
+      if (m.av) {
+        if (m.who) {
+          const av = document.createElement('span');
+          av.className = 'c-av-mini';
+          av.textContent = m.who.slice(0, 2).toUpperCase();
+          row.appendChild(av);
+        } else {
+          const av = document.createElement('img');
+          av.className = 'c-av-mini';
+          av.src = c.avImg || 'assets/mutassim-now-cropped.jpg';
+          av.alt = c.name;
+          row.appendChild(av);
+        }
+      } else {
+        const gh = document.createElement('span');
+        gh.className = 'c-av-ghost';
+        row.appendChild(gh);
       }
-      if (it.img) {
-        const b = document.createElement('div');
-        b.className = 'ig-bubble-img';
-        b.innerHTML = `<img src="${it.img}" alt="${it.alt}" />`;
-        row.appendChild(b);
+      const st = document.createElement('div');
+      st.className = 'c-stack';
+      if (m.who) {
+        const w = document.createElement('span');
+        w.className = 'c-sender';
+        w.textContent = m.who;
+        st.appendChild(w);
+      }
+      if (m.img) {
+        const im = document.createElement('div');
+        im.className = 'c-img';
+        im.innerHTML = `<img src="${m.img}" alt="Meme" />`;
+        st.appendChild(im);
       } else {
         const b = document.createElement('div');
-        b.className = `ig-bubble ${it.out ? 'out' : 'in'}`;
-        b.textContent = it.text;
+        b.className = `c-bubble c-in ${m.grp ? 'grp-' + m.grp : ''}`;
+        b.textContent = m.text;
+        st.appendChild(b);
+      }
+      row.appendChild(st);
+    } else {
+      if (m.replyTo) {
+        const rl = document.createElement('span');
+        rl.className = 'c-replied-lbl';
+        rl.textContent = 'You replied';
+        const qp = document.createElement('div');
+        qp.className = 'c-quote-pill';
+        qp.textContent = m.replyTo;
+        row.appendChild(rl);
+        row.appendChild(qp);
+      }
+      if (m.img) {
+        const im = document.createElement('div');
+        im.className = 'c-img';
+        im.innerHTML = `<img src="${m.img}" alt="Meme" />`;
+        row.appendChild(im);
+      } else {
+        const b = document.createElement('div');
+        b.className = `c-bubble c-out ${m.grp ? 'grp-' + m.grp : ''}`;
+        b.textContent = m.text;
         row.appendChild(b);
       }
-      if (it.seen) {
+      if (m.seen) {
         const sn = document.createElement('span');
-        sn.className = 'dm-seen';
-        sn.textContent = it.seen;
+        sn.className = 'c-seen';
+        sn.textContent = m.seen;
         row.appendChild(sn);
       }
-      dmBox.appendChild(row);
     }
+    chatBody.appendChild(row);
   });
-  dmBox.scrollTop = dmBox.scrollHeight;
+  chatBody.scrollTop = chatBody.scrollHeight;
 }
-renderDm('modi');
+renderChat('mutasim');
 
-document.querySelectorAll('.dm-thread').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.dm-thread').forEach((x) => x.classList.remove('active'));
-    btn.classList.add('active');
-    renderDm(btn.dataset.thread);
-  });
+document.querySelectorAll('.chat-tab').forEach((t) => {
+  t.addEventListener('click', () => renderChat(t.dataset.chat));
 });
 
-const dmIdeas = [
-  'Sir chai pe kab bula rahe ho? Ready hoon.',
-  'Sir aaj maine 20 min straight aura farming reel dekhi.',
-  'East or West, Modi Ji Best sir!!',
-  'Ek Paani Do Phool, Modi Ji Beautiful sir ❤️',
-  'Sir reply kardo Raatkril has raha hai mujhpe.'
-];
-document.getElementById('dm-random-btn').addEventListener('click', () => {
-  document.getElementById('dm-input').value = dmIdeas[Math.floor(Math.random() * dmIdeas.length)];
+// Fixed routing: clicking Message on Mutasim's profile ALWAYS opens Mutasim's own chat!
+function openChatAndScroll(chatKey) {
+  renderChat(chatKey);
+  document.getElementById('dms').scrollIntoView({ behavior: 'smooth' });
+}
+document.getElementById('prof-msg-btn').addEventListener('click', () => openChatAndScroll('mutasim'));
+document.getElementById('hero-msg-mutasim').addEventListener('click', () => openChatAndScroll('mutasim'));
+document.getElementById('hero-msg-modi').addEventListener('click', () => openChatAndScroll('modi'));
+
+document.getElementById('chat-meme-send').addEventListener('click', () => {
+  chats[activeChat].msgs.push({ out: true, img: 'assets/meme-white-shirt-cropped.jpg', seen: 'Sent just now' });
+  renderChat(activeChat);
+  toast('Meme sent');
 });
-document.getElementById('dm-meme-btn').addEventListener('click', () => {
-  const th = dmThreads[activeDm];
-  const noteIdx = th.items.findIndex((x) => x.note);
-  const memeMsg = { out: true, img: 'assets/meme-white-shirt-cropped.jpg', alt: 'White shirt reaction meme', seen: 'Sent just now' };
-  if (noteIdx >= 0) th.items.splice(noteIdx, 0, memeMsg);
-  else th.items.push(memeMsg);
-  renderDm(activeDm);
-  toast('Sent white-shirt meme image');
-});
-document.getElementById('dm-form').addEventListener('submit', (e) => {
+document.getElementById('chat-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  const inp = document.getElementById('dm-input');
+  const inp = document.getElementById('chat-input');
   const txt = inp.value.trim();
   if (!txt) return;
-  const th = dmThreads[activeDm];
-  const noteIdx = th.items.findIndex((x) => x.note);
-  const newMsg = { out: true, text: txt, seen: 'Sent just now' };
-  if (noteIdx >= 0) th.items.splice(noteIdx, 0, newMsg);
-  else th.items.push(newMsg);
+  chats[activeChat].msgs.push({ out: true, text: txt, seen: 'Sent just now' });
   inp.value = '';
-  renderDm(activeDm);
-  toast(activeDm === 'boys' ? 'Sent to group chat' : 'Sent — still waiting for a reply');
+  renderChat(activeChat);
 });
 
-/* ---------- White Shirt Meme Caption Cycler ---------- */
-const wsCaptions = [
-  ['WHEN MODI JI DROPS A 12-SEC', 'SUMMIT WALK REEL WITH PHONK AUDIO'],
-  ['ME ON DAY 412 WAITING FOR', '@NARENDRAMODI TO OPEN MY DM'],
-  ['WHEN SOMEONE SAYS', '“BRO STOP LIKING EVERY BJP REEL”'],
-  ['MELODI EDIT DROPS', 'AT 2:30 AM DURING EXAM WEEK'],
-  ['WHEN RAATKRIL ASKS WHY I', 'TEXTED “VANDE MATARAM” FOR GN'],
-  ['EK PAANI DO PHOOL', 'MODI JI BEAUTIFUL']
+/* ---------- Soundboard ---------- */
+const clips = [
+  { t: 'Is Sajjan Ko Kya Takleef Hai Bhai?', s: 'Sent whenever @raatkril asks for a reply', f: 'assets/audio/is-sajjan-ko-kya-takleef-hai-bhai.mp3' },
+  { t: 'Waah Modiji Waah', s: 'Favorite reaction audio', f: 'assets/audio/wah-modiji-wah.mp3' },
+  { t: 'Modi Ji Wah', s: 'Extended edition', f: 'assets/audio/modi-ji-wah.mp3' },
+  { t: 'Sab Changa Si', s: 'When Islamabad snow story gets questioned', f: 'assets/audio/modi-sab-changasi.mp3' },
+  { t: 'Rona Band Kijiye', s: 'Sent straight to Faiez & Umer', f: 'assets/audio/modi-ji-rona-band-kijiye.mp3' },
+  { t: 'Oh My God', s: 'New post notification sound', f: 'assets/audio/modis-oh-my-god.mp3' },
+  { t: 'Lavanena Bhojyam', s: 'Classic speech clip', f: 'assets/audio/modi-ji-bhojyam.mp3' },
+  { t: 'Modi Modi Modi (Kids Chant)', s: 'Umer’s car aux nightmare', f: 'assets/audio/modi-modi-modi-modi-kids.mp3' },
+  { t: 'Udta Hi Firu (ft. Modi)', s: 'Late-night reel audio', f: 'assets/audio/udta-hi-firu-ft-modi.mp3' },
+  { t: 'The Angriest Scammer', s: 'Bonus clip in the playlist', f: 'assets/audio/angriest-scammer.mp3' }
 ];
-let wsIdx = 0;
-document.getElementById('ws-next').addEventListener('click', () => {
-  wsIdx = (wsIdx + 1) % wsCaptions.length;
-  document.getElementById('ws-top').textContent = wsCaptions[wsIdx][0];
-  document.getElementById('ws-bot').textContent = wsCaptions[wsIdx][1];
-  document.getElementById('ws-idx').textContent = wsIdx + 1;
-});
-document.getElementById('ws-copy').addEventListener('click', () => {
-  copyText(`${wsCaptions[wsIdx][0]} — ${wsCaptions[wsIdx][1]}`, 'Meme caption copied');
-});
+const player = new Audio();
+let playingSrc = null;
+let playingCard = null;
+const sGrid = document.getElementById('sound-grid');
+const sCards = [];
 
-/* ---------- Trending 2025–2026 Taglines Grid ---------- */
-const taglineList = [
-  ['East or West, Modi Ji Best', 'Classic'],
-  ['Ek Paani Do Phool, Modi Ji Beautiful', 'Meme Audio'],
-  ['Abki Baar 400 Paar', 'BJP Classic'],
-  ['Modi Hai To Mumkin Hai', 'Campaign'],
-  ['Melody Khaiye, Khud Jaan Jaiye', 'Melodi Trend'],
-  ['Aura Farming Level: Global Summit', '2026 Trend'],
-  ['Mitron, Aaj Raat 8 Baje', '8 PM'],
-  ['Vande Mataram', 'Anthem Vibe'],
-  ['Aap Chronology Samajhiye', 'Meme'],
-  ['Waah Modiji Waah', 'Reaction'],
-  ['Hypocrisy Ki Bhi Seema Hoti Hai', 'Reaction'],
-  ['Main Akela Hi Chala Tha', 'Reel Edit'],
-  ['ModiPaglu Certified', '2025–26'],
-  ['Vishwaguru Energy', 'Geopolitics']
-];
-const tlGrid = document.getElementById('tagline-grid');
-taglineList.forEach(([txt, label]) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'tl-chip';
-  b.innerHTML = `“${txt}”<span>${label}</span>`;
-  b.addEventListener('click', () => copyText(txt, `Copied: ${txt}`));
-  tlGrid.appendChild(b);
-});
-
-/* ---------- Local Comments Wall ---------- */
-const WALL_KEY = 'mitron_ig_wall_v6';
-const defaultWall = [
-  { u: 'raatkril', t: '342 unanswered DMs is actually crazy dedication respect bro' },
-  { u: 'umer.xd', t: 'he literally put @narendramodi reel audio on my car aux' },
-  { u: 'faizan_09', t: 'if @narendramodi ever replies we are throwing a party' },
-  { u: 'amaan.k', t: 'East or West Modi Ji Best, cutting chai ready hai' }
-];
-let wall = defaultWall;
-try {
-  const s = localStorage.getItem(WALL_KEY);
-  if (s) wall = JSON.parse(s);
-} catch (_) {}
-
-const wallList = document.getElementById('wall-list');
-function renderWall() {
-  wallList.innerHTML = '';
-  wall.forEach((c) => {
-    const row = document.createElement('div');
-    row.className = 'w-row';
-    const left = document.createElement('div');
-    const st = document.createElement('strong');
-    st.textContent = c.u;
-    left.appendChild(st);
-    left.appendChild(document.createTextNode(c.t));
-    const right = document.createElement('span');
-    right.textContent = 'Just now';
-    row.appendChild(left);
-    row.appendChild(right);
-    wallList.appendChild(row);
+function resetSounds() {
+  sCards.forEach((c) => {
+    c.classList.remove('playing');
+    c.querySelector('.s-state').textContent = 'Play';
+    c.querySelector('.s-prog span').style.width = '0%';
   });
 }
-renderWall();
+function playClip(src, title, card) {
+  if (playingSrc === src && !player.paused) {
+    player.pause(); player.currentTime = 0; playingSrc = null; playingCard = null; resetSounds(); return;
+  }
+  player.pause();
+  player.src = src;
+  player.currentTime = 0;
+  resetSounds();
+  playingSrc = src;
+  playingCard = card;
+  card.classList.add('playing');
+  card.querySelector('.s-state').textContent = 'Playing';
+  player.play().catch(() => toast('Tap again to allow audio'));
+}
+clips.forEach((c) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 's-card';
+  b.innerHTML = `<div class="s-icon">▶</div><div class="s-meta"><strong>${c.t}</strong><small>${c.s}</small></div><span class="s-state">Play</span><div class="s-prog"><span></span></div>`;
+  b.addEventListener('click', () => playClip(c.f, c.t, b));
+  sGrid.appendChild(b);
+  sCards.push(b);
+});
+player.addEventListener('timeupdate', () => {
+  if (!playingCard || !player.duration) return;
+  playingCard.querySelector('.s-prog span').style.width = `${(player.currentTime / player.duration) * 100}%`;
+});
+player.addEventListener('ended', () => { playingSrc = null; playingCard = null; resetSounds(); });
+document.getElementById('sound-stop').addEventListener('click', () => { player.pause(); player.currentTime = 0; playingSrc = null; playingCard = null; resetSounds(); });
+document.getElementById('sound-random').addEventListener('click', () => {
+  const i = Math.floor(Math.random() * clips.length);
+  playClip(clips[i].f, clips[i].t, sCards[i]);
+});
 
+/* ---------- Animated Video-Style Stories (with Audio!) ---------- */
+const stories = [
+  { img: 'assets/meme-beanie-peace.jpg', audio: 'assets/audio/modi-sab-changasi.mp3', label: '♪ Sab Changa Si', time: '14m', cap: 'Stuck in Islamabad heavy snow ❄️ @narendramodi pls send rescue team ASAP' },
+  { img: 'assets/meme-melodi-pole.jpg', audio: 'assets/audio/udta-hi-firu-ft-modi.mp3', label: '♪ Udta Hi Firu (ft. Modi)', time: '2h', cap: 'Me while @raatkril waits for a reply since Tuesday' },
+  { img: 'assets/meme-good-morning.jpg', audio: 'assets/audio/wah-modiji-wah.mp3', label: '♪ Waah Modiji Waah', time: '6h', cap: 'Good morning frandssss (sent only to Faiez & Umer)' },
+  { img: 'assets/meme-white-shirt-cropped.jpg', audio: 'assets/audio/is-sajjan-ko-kya-takleef-hai-bhai.mp3', label: '♪ Is Sajjan Ko Kya Takleef Hai', time: '1d', cap: 'Reaction meme (not me) — when someone says there’s no snow' }
+];
+const storyModal = document.getElementById('story-modal');
+const storyImg = document.getElementById('story-img');
+const storyBars = document.getElementById('story-bars');
+const storyAudio = new Audio();
+let stIdx = 0;
+let stMuted = false;
+let stPaused = false;
+let stTimer = null;
+
+function renderStory() {
+  const s = stories[stIdx];
+  storyImg.src = s.img;
+  storyImg.classList.remove('paused');
+  stPaused = false;
+  document.getElementById('story-pause-btn').textContent = '❚❚';
+  document.getElementById('story-time').textContent = s.time;
+  document.getElementById('story-caption').textContent = s.cap;
+  document.getElementById('story-audio-pill').textContent = stMuted ? 'Muted' : s.label;
+  document.getElementById('story-like-btn').classList.remove('liked');
+  document.getElementById('story-like-btn').textContent = '♡';
+
+  storyBars.innerHTML = stories.map((_, i) => `<div class="story-bar ${i < stIdx ? 'done' : ''}"><span></span></div>`).join('');
+  const bar = storyBars.children[stIdx]?.querySelector('span');
+  if (bar) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bar.style.transition = 'width 6s linear';
+      bar.style.width = '100%';
+    }));
+  }
+  storyAudio.pause();
+  storyAudio.src = s.audio;
+  storyAudio.muted = stMuted;
+  storyAudio.currentTime = 0;
+  storyAudio.play().catch(() => {});
+
+  clearTimeout(stTimer);
+  stTimer = setTimeout(() => { if (stIdx < stories.length - 1) { stIdx++; renderStory(); } else closeStory(); }, 6100);
+}
+function closeStory() {
+  clearTimeout(stTimer);
+  storyAudio.pause();
+  storyModal.classList.remove('show');
+}
+document.querySelectorAll('.story-trigger').forEach((el) => {
+  el.addEventListener('click', () => {
+    player.pause(); resetSounds();
+    stIdx = Number(el.dataset.story || 0);
+    storyModal.classList.add('show');
+    renderStory();
+  });
+});
+document.getElementById('story-close').addEventListener('click', closeStory);
+document.getElementById('story-prev').addEventListener('click', () => { if (stIdx > 0) { stIdx--; renderStory(); } });
+document.getElementById('story-next').addEventListener('click', () => { if (stIdx < stories.length - 1) { stIdx++; renderStory(); } else closeStory(); });
+document.getElementById('story-mute-btn').addEventListener('click', (e) => {
+  stMuted = !stMuted;
+  storyAudio.muted = stMuted;
+  e.target.textContent = stMuted ? '🔊' : '🔇';
+  document.getElementById('story-audio-pill').textContent = stMuted ? 'Muted' : stories[stIdx].label;
+});
+document.getElementById('story-pause-btn').addEventListener('click', (e) => {
+  stPaused = !stPaused;
+  storyImg.classList.toggle('paused', stPaused);
+  e.target.textContent = stPaused ? '▶' : '❚❚';
+  if (stPaused) { clearTimeout(stTimer); storyAudio.pause(); }
+  else { storyAudio.play().catch(() => {}); stTimer = setTimeout(() => { if (stIdx < stories.length - 1) { stIdx++; renderStory(); } else closeStory(); }, 4000); }
+});
+document.getElementById('story-like-btn').addEventListener('click', (e) => {
+  const on = e.target.classList.toggle('liked');
+  e.target.textContent = on ? '♥' : '♡';
+});
+storyModal.addEventListener('click', (e) => { if (e.target === storyModal) closeStory(); });
+
+/* ---------- Excuses Accordion ---------- */
+document.querySelectorAll('.exc-item').forEach((b) => {
+  b.addEventListener('click', () => b.classList.toggle('open'));
+});
+
+/* ---------- Quiz ---------- */
+const qz = [
+  { q: 'Where is Mutasim claiming to be stuck right now?', opts: ['Dubai Marina', 'Islamabad heavy snow', 'Airport lounge'], ans: 1 },
+  { q: 'Whose texts does Mutasim ignore the hardest?', opts: ['@narendramodi', '@raatkril', 'His own alarm'], ans: 1 },
+  { q: 'Who gets hijacked for car aux every night?', opts: ['Umer', 'Faiez', 'Bilal'], ans: 0 },
+  { q: 'What happens when @narendramodi posts a reel?', opts: ['Mutasim likes it in 0.4s', 'He sleeps', 'He uninstalls IG'], ans: 0 }
+];
+let qi = 0, qs = 0, ql = false;
+function drawQz() {
+  const main = document.getElementById('qz-main');
+  const done = document.getElementById('qz-done');
+  if (qi >= qz.length) {
+    main.classList.add('hidden'); done.classList.remove('hidden');
+    document.getElementById('qz-title').textContent = `Score: ${qs} / ${qz.length}`;
+    document.getElementById('qz-desc').textContent = qs === qz.length ? 'Real Late Night Boys insider.' : 'Check the chats above and try again.';
+    return;
+  }
+  main.classList.remove('hidden'); done.classList.add('hidden'); ql = false;
+  document.getElementById('qz-step').textContent = `${qi + 1} / ${qz.length}`;
+  document.getElementById('qz-score').textContent = `Score: ${qs}`;
+  document.getElementById('qz-q').textContent = qz[qi].q;
+  const box = document.getElementById('qz-opts');
+  box.innerHTML = '';
+  qz[qi].opts.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'qz-opt'; b.textContent = txt;
+    b.addEventListener('click', () => {
+      if (ql) return; ql = true;
+      if (i === qz[qi].ans) { qs++; b.classList.add('correct'); }
+      else { b.classList.add('wrong'); box.children[qz[qi].ans].classList.add('correct'); }
+      setTimeout(() => { qi++; drawQz(); }, 700);
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById('qz-retry').addEventListener('click', () => { qi = 0; qs = 0; drawQz(); });
+drawQz();
+
+/* ---------- Local Comments Wall ---------- */
+const WALL_KEY = 'mitron_wall_v7';
+let wall = [
+  { u: 'raatkril', t: 'still waiting for my reply since Tuesday btw' },
+  { u: 'faiez', t: 'there is literally zero snow outside bro come home' },
+  { u: 'umer.xd', t: 'give me back my aux cable' },
+  { u: 'faizan_09', t: 'Day 412 waiting for rescue team from @narendramodi' }
+];
+try { const s = localStorage.getItem(WALL_KEY); if (s) wall = JSON.parse(s); } catch (_) {}
+const wList = document.getElementById('wall-list');
+function drawWall() {
+  wList.innerHTML = '';
+  wall.forEach((c) => {
+    const r = document.createElement('div'); r.className = 'w-row';
+    const l = document.createElement('div');
+    const st = document.createElement('strong'); st.textContent = c.u;
+    l.appendChild(st); l.appendChild(document.createTextNode(c.t));
+    const sp = document.createElement('span'); sp.textContent = 'now';
+    r.appendChild(l); r.appendChild(sp); wList.appendChild(r);
+  });
+}
+drawWall();
 document.getElementById('wall-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const u = document.getElementById('w-name').value.trim();
@@ -454,281 +595,5 @@ document.getElementById('wall-form').addEventListener('submit', (e) => {
   if (!u || !t) return;
   wall.unshift({ u, t });
   try { localStorage.setItem(WALL_KEY, JSON.stringify(wall.slice(0, 20))); } catch (_) {}
-  e.target.reset();
-  renderWall();
-  toast('Comment posted');
+  e.target.reset(); drawWall(); toast('Comment posted');
 });
-
-/* ---------- Fullscreen Instagram Story Viewer ---------- */
-const stories = [
-  { img: 'assets/post-lotus-chai.jpg', time: '2h', cap: 'Good morning BJP family & chai lovers. Day 412 waiting for @narendramodi reply.' },
-  { img: 'assets/post-aura-flight.jpg', time: '5h', cap: 'Summit landing aura farming 🔥 Raatkril & Umer could never understand.' },
-  { img: 'assets/post-melodi-toffee.jpg', time: '9h', cap: 'Melody khaiye, khud jaan jaiye. Still my favorite crossover of the year.' },
-  { img: 'assets/meme-white-shirt-cropped.jpg', time: '1d', cap: 'Reaction meme (not me) — exact energy when Faizan tells me to close Instagram at 2 AM.' }
-];
-const storyModal = document.getElementById('story-modal');
-const storyBars = document.getElementById('story-bars');
-const storyImg = document.getElementById('story-img');
-const storyCap = document.getElementById('story-caption');
-const storyTime = document.getElementById('story-time');
-const storyHeart = document.getElementById('story-like-btn');
-let sIdx = 0;
-let sTimer = null;
-
-function renderStory() {
-  const st = stories[sIdx];
-  storyImg.src = st.img;
-  storyCap.textContent = st.cap;
-  storyTime.textContent = st.time;
-  storyHeart.classList.remove('liked');
-  storyHeart.textContent = '♡';
-  storyBars.innerHTML = stories
-    .map((_, i) => `<div class="story-bar ${i < sIdx ? 'done' : ''}"><span></span></div>`)
-    .join('');
-  const activeBar = storyBars.children[sIdx]?.querySelector('span');
-  if (activeBar) {
-    activeBar.style.transition = 'none';
-    activeBar.style.width = '0%';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      activeBar.style.transition = 'width 4.5s linear';
-      activeBar.style.width = '100%';
-    }));
-  }
-  clearTimeout(sTimer);
-  sTimer = setTimeout(() => {
-    if (sIdx < stories.length - 1) { sIdx += 1; renderStory(); }
-    else closeStory();
-  }, 4600);
-}
-function openStory(idx) {
-  sIdx = idx;
-  storyModal.classList.add('show');
-  renderStory();
-}
-function closeStory() {
-  clearTimeout(sTimer);
-  storyModal.classList.remove('show');
-}
-document.querySelectorAll('.story-trigger').forEach((el) => {
-  el.addEventListener('click', () => openStory(Number(el.dataset.story || 0)));
-});
-document.getElementById('story-close').addEventListener('click', closeStory);
-document.getElementById('story-prev').addEventListener('click', () => { if (sIdx > 0) { sIdx -= 1; renderStory(); } });
-document.getElementById('story-next').addEventListener('click', () => { if (sIdx < stories.length - 1) { sIdx += 1; renderStory(); } else closeStory(); });
-storyModal.addEventListener('click', (e) => { if (e.target === storyModal) closeStory(); });
-storyHeart.addEventListener('click', () => {
-  const liked = storyHeart.classList.toggle('liked');
-  storyHeart.textContent = liked ? '♥' : '♡';
-});
-
-/* ---------- Mutasim's Official Excuses Accordion ---------- */
-document.querySelectorAll('.exc-item').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    btn.classList.toggle('open');
-  });
-});
-
-/* ---------- IG Story Poll ---------- */
-const IG_POLL_KEY = 'mitron_ig_poll_v6';
-const igPollData = [
-  { label: 'Yes, before Day 500', votes: 11 },
-  { label: 'Day 1,000 maybe', votes: 49 },
-  { label: 'Zero chance (sorry bro)', votes: 124 }
-];
-let igVote = null;
-try {
-  const saved = localStorage.getItem(IG_POLL_KEY);
-  if (saved !== null) igVote = Number(saved);
-} catch (_) {}
-
-function renderIgPoll() {
-  const wrap = document.getElementById('ig-poll-opts');
-  if (!wrap) return;
-  const counts = igPollData.map((o, i) => o.votes + (igVote === i ? 1 : 0));
-  const total = counts.reduce((a, b) => a + b, 0);
-  wrap.innerHTML = '';
-  igPollData.forEach((o, i) => {
-    const pct = Math.round((counts[i] / total) * 100);
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = `ip-btn ${igVote === i ? 'picked' : ''}`;
-    b.innerHTML = `<span class="ip-fill" style="width:${igVote !== null ? pct : 0}%"></span><span class="ip-lbl">${o.label}</span><span class="ip-pct">${igVote !== null ? pct + '%' : ''}</span>`;
-    b.addEventListener('click', () => {
-      igVote = i;
-      try { localStorage.setItem(IG_POLL_KEY, String(i)); } catch (_) {}
-      renderIgPoll();
-      toast('Vote saved');
-    });
-    wrap.appendChild(b);
-  });
-  document.getElementById('ig-poll-foot').textContent = `${total} votes • ${igVote !== null ? 'Voted: ' + igPollData[igVote].label : 'Tap to vote'}`;
-}
-renderIgPoll();
-
-/* ---------- Saved Audio Player (10 Desktop Clips) ---------- */
-const audioClips = [
-  { title: 'Is Sajjan Ko Kya Takleef Hai Bhai?', sub: 'Original audio • Used when Raatkril complains', src: 'assets/audio/is-sajjan-ko-kya-takleef-hai-bhai.mp3' },
-  { title: 'Waah Modiji Waah', sub: 'Classic reaction • @iam_mutasim favorite', src: 'assets/audio/wah-modiji-wah.mp3' },
-  { title: 'Modi Ji Wah', sub: 'Extended wah edit • Sent to group chat', src: 'assets/audio/modi-ji-wah.mp3' },
-  { title: 'Sab Changa Si', sub: 'Used whenever WiFi drops for 3 mins', src: 'assets/audio/modi-sab-changasi.mp3' },
-  { title: 'Rona Band Kijiye', sub: 'Reply to Umer after losing a debate', src: 'assets/audio/modi-ji-rona-band-kijiye.mp3' },
-  { title: 'Oh My God', sub: 'When @narendramodi drops a new reel', src: 'assets/audio/modis-oh-my-god.mp3' },
-  { title: 'Lavanena Bhojyam', sub: 'Viral speech tongue-twister clip', src: 'assets/audio/modi-ji-bhojyam.mp3' },
-  { title: 'Modi Modi Modi (Kids Chant)', sub: 'Played on Umer’s car aux at 1 AM', src: 'assets/audio/modi-modi-modi-modi-kids.mp3' },
-  { title: 'Udta Hi Firu (ft. Modi)', sub: 'Plane landing aura farming edit audio', src: 'assets/audio/udta-hi-firu-ft-modi.mp3' },
-  { title: 'The Angriest Scammer', sub: 'Bonus clip from Desktop folder', src: 'assets/audio/angriest-scammer.mp3' }
-];
-
-const sharedAudio = new Audio();
-let activeAudioSrc = null;
-let activeAudioCard = null;
-const audioGrid = document.getElementById('audio-grid');
-const audioCards = [];
-
-function resetAudioUI() {
-  audioCards.forEach((c) => {
-    c.classList.remove('playing');
-    c.querySelector('.audio-state').textContent = 'Play';
-    c.querySelector('.audio-prog span').style.width = '0%';
-  });
-}
-
-function playClip(src, title, cardEl) {
-  if (activeAudioSrc === src && !sharedAudio.paused) {
-    sharedAudio.pause();
-    sharedAudio.currentTime = 0;
-    activeAudioSrc = null;
-    activeAudioCard = null;
-    resetAudioUI();
-    return;
-  }
-  sharedAudio.pause();
-  sharedAudio.src = src;
-  sharedAudio.currentTime = 0;
-  resetAudioUI();
-  activeAudioSrc = src;
-  activeAudioCard = cardEl || audioCards.find((c) => c.dataset.src === src) || null;
-  if (activeAudioCard) {
-    activeAudioCard.classList.add('playing');
-    activeAudioCard.querySelector('.audio-state').textContent = 'Playing';
-  }
-  sharedAudio.play().then(() => {
-    toast(`Playing: ${title}`);
-  }).catch(() => {
-    toast(`Tap Play again to allow audio: ${title}`);
-  });
-}
-
-if (audioGrid) {
-  audioClips.forEach((clip) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'audio-card';
-    btn.dataset.src = clip.src;
-    btn.innerHTML = `
-      <div class="audio-art">
-        <span class="play-icon">▶</span>
-        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-      </div>
-      <div class="audio-meta">
-        <strong>${clip.title}</strong>
-        <small>${clip.sub}</small>
-      </div>
-      <span class="audio-state">Play</span>
-      <div class="audio-prog"><span></span></div>
-    `;
-    btn.addEventListener('click', () => playClip(clip.src, clip.title, btn));
-    audioGrid.appendChild(btn);
-    audioCards.push(btn);
-  });
-}
-
-sharedAudio.addEventListener('timeupdate', () => {
-  if (!activeAudioCard || !sharedAudio.duration) return;
-  const pct = Math.min(100, (sharedAudio.currentTime / sharedAudio.duration) * 100);
-  activeAudioCard.querySelector('.audio-prog span').style.width = `${pct}%`;
-});
-sharedAudio.addEventListener('ended', () => {
-  activeAudioSrc = null;
-  activeAudioCard = null;
-  resetAudioUI();
-});
-
-document.getElementById('audio-stop-btn')?.addEventListener('click', () => {
-  sharedAudio.pause();
-  sharedAudio.currentTime = 0;
-  activeAudioSrc = null;
-  activeAudioCard = null;
-  resetAudioUI();
-  toast('Audio stopped');
-});
-
-document.getElementById('audio-random-btn')?.addEventListener('click', () => {
-  const idx = Math.floor(Math.random() * audioClips.length);
-  const clip = audioClips[idx];
-  playClip(clip.src, clip.title, audioCards[idx]);
-});
-
-document.querySelectorAll('.reel-play').forEach((reel) => {
-  reel.addEventListener('click', () => {
-    playClip(reel.dataset.src, reel.dataset.title, null);
-  });
-});
-
-/* ---------- Quick Mutasim Quiz ---------- */
-const qzData = [
-  { q: 'How many days has @iam_mutasim been waiting for a reply from @narendramodi?', opts: ['12 days', '412 days', '2 days'], ans: 1 },
-  { q: 'What does Mutasim play when he hijacks Umer’s car aux at 1 AM?', opts: ['Lo-fi beats', 'Modi Modi (Kids) & Waah Modiji Waah', 'Rain sounds'], ans: 1 },
-  { q: 'What does he send Raatkril instead of typing a paragraph?', opts: ['White-shirt reaction meme', 'A PDF invoice', 'Voice call'], ans: 0 },
-  { q: 'Why does Mutasim enter the movie hall 15 minutes early?', opts: ['To sweep the floor', 'For the anthem while Faizan buys popcorn', 'Wrong screen'], ans: 1 }
-];
-let qzIdx = 0;
-let qzPts = 0;
-let qzLocked = false;
-
-function renderQz() {
-  const main = document.getElementById('qz-main');
-  const done = document.getElementById('qz-done');
-  if (!main || !done) return;
-  if (qzIdx >= qzData.length) {
-    main.classList.add('hidden');
-    done.classList.remove('hidden');
-    document.getElementById('qz-title').textContent = `You scored ${qzPts} / ${qzData.length}!`;
-    document.getElementById('qz-desc').textContent = qzPts === qzData.length
-      ? 'Certified Midnight Chai Boys insider. You clearly suffer through Mutasim’s reels daily.'
-      : qzPts >= 2
-        ? 'Solid knowledge. Spend one more evening with Raatkril and Umer to hit 4/4.'
-        : 'You definitely muted the group chat. Respectable decision.';
-    return;
-  }
-  main.classList.remove('hidden');
-  done.classList.add('hidden');
-  qzLocked = false;
-  const item = qzData[qzIdx];
-  document.getElementById('qz-step').textContent = `Question ${qzIdx + 1} of ${qzData.length}`;
-  document.getElementById('qz-score-live').textContent = `Score: ${qzPts}`;
-  document.getElementById('qz-q').textContent = item.q;
-  const optsEl = document.getElementById('qz-opts');
-  optsEl.innerHTML = '';
-  item.opts.forEach((txt, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'qz-opt';
-    b.textContent = txt;
-    b.addEventListener('click', () => {
-      if (qzLocked) return;
-      qzLocked = true;
-      if (i === item.ans) {
-        qzPts += 1;
-        b.classList.add('correct');
-      } else {
-        b.classList.add('wrong');
-        optsEl.children[item.ans].classList.add('correct');
-      }
-      setTimeout(() => { qzIdx += 1; renderQz(); }, 750);
-    });
-    optsEl.appendChild(b);
-  });
-}
-document.getElementById('qz-retry')?.addEventListener('click', () => { qzIdx = 0; qzPts = 0; renderQz(); });
-renderQz();
