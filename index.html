@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>The Mitron Dispatch — Mutasim (@iam_mutasim)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +15,32 @@
 <body>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Animated Reel-Style Story Viewer (with synced audio!) -->
+  <!-- Official Leader Profile Modal (clickable from Accounts grid!) -->
+  <div id="leader-modal" class="leader-modal" role="dialog" aria-modal="true" aria-label="Leader profile">
+    <div class="lm-sheet">
+      <button type="button" id="lm-close" class="lm-close" aria-label="Close">✕</button>
+      <div class="lm-top">
+        <img id="lm-pfp" src="" alt="" />
+        <div class="lm-id">
+          <div class="ig-u-row"><strong id="lm-handle"></strong><span class="v-badge">✓</span></div>
+          <span id="lm-name" class="lm-name"></span>
+          <div class="lm-stats" id="lm-stats"></div>
+        </div>
+      </div>
+      <p id="lm-bio" class="lm-bio"></p>
+      <div class="lm-activity">
+        <strong class="lm-act-title">Mutasim’s activity on this account</strong>
+        <p id="lm-act-text"></p>
+        <div class="lm-act-nums" id="lm-act-nums"></div>
+      </div>
+      <div class="lm-btns">
+        <a id="lm-ig-link" href="#" target="_blank" rel="noopener noreferrer" class="ig-btn-blue">Open on Instagram</a>
+        <button type="button" id="lm-dm-btn" class="ig-btn-grey">View Mutasim’s DM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Animated Video-Style Story Viewer -->
   <div id="story-modal" class="story-modal" role="dialog" aria-modal="true" aria-label="Story viewer">
     <div class="story-phone">
       <div class="story-bars" id="story-bars"></div>
@@ -31,9 +56,9 @@
           <button type="button" id="story-close" class="story-icon-btn" aria-label="Close">✕</button>
         </div>
       </div>
-      <div class="story-media-wrap" id="story-media-wrap">
-        <img id="story-img" src="" alt="Animated story" class="story-motion" />
-        <div class="story-audio-pill" id="story-audio-pill">♪ Playing audio...</div>
+      <div class="story-media-wrap">
+        <img id="story-img" src="" alt="Story" class="story-motion" />
+        <div class="story-audio-pill" id="story-audio-pill">♪ Playing...</div>
         <div class="story-caption" id="story-caption"></div>
         <button type="button" class="story-tap story-prev" id="story-prev" aria-label="Previous"></button>
         <button type="button" class="story-tap story-next" id="story-next" aria-label="Next"></button>
@@ -45,7 +70,7 @@
     </div>
   </div>
 
-  <!-- Clean Minimal Sticky Header + Sticky Headline Alert Strip -->
+  <!-- Clean Minimal Sticky Header + Sticky Alert Strip -->
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="wordmark">The Mitron Dispatch</a>
@@ -62,16 +87,15 @@
   </header>
 
   <main id="top">
-    <!-- HERO: Clean Authentic Instagram Profile -->
+    <!-- HERO -->
     <section id="rescue" class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Unofficial Archive • @iam_mutasim</p>
           <h1 class="hero-title">
             The #1 Modi &amp; BJP Fan Archive.
           </h1>
           <p class="hero-sub">
-            Documenting <strong>@iam_mutasim</strong>’s 412-day quest for a single reply from <strong>@narendramodi</strong> — liking posts in 0.4 seconds, saving every edit, and somehow ignoring <strong>@raatkril</strong> since Tuesday. Faiez, Faizan, and Umer are keeping receipts.
+            Documenting <strong>@iam_mutasim</strong>’s 412-day quest for a reply from <strong>@narendramodi</strong> — liking every reel in 0.4 seconds, worshipping every summit edit, and leaving <strong>@raatkril</strong> on read since Tuesday.
           </p>
 
           <div class="status-strip">
@@ -81,9 +105,16 @@
             <div><strong>412d</strong><span>Waiting for Modi ji</span></div>
           </div>
 
-          <div class="hero-actions">
-            <button type="button" id="hero-msg-mutasim" class="btn btn-dark">Message Mutasim</button>
-            <button type="button" id="hero-msg-modi" class="btn btn-light">View @narendramodi DM</button>
+          <!-- Followed Hashtags -->
+          <div class="hash-row">
+            <span>#ModiJi</span>
+            <span>#BJP</span>
+            <span>#ViksitBharat2047</span>
+            <span>#Melodi</span>
+            <span>#VandeMataram</span>
+            <span>#AbkiBaar400Paar</span>
+            <span>#KadiNinda</span>
+            <span>#Chronology</span>
           </div>
         </div>
 
@@ -96,7 +127,7 @@
             <div class="ig-prof-meta">
               <div class="ig-u-row">
                 <strong>iam_mutasim</strong>
-                <span class="v-badge" title="Verified by the boys">✓</span>
+                <span class="v-badge" title="Verified">✓</span>
               </div>
               <div class="ig-counts">
                 <div><strong>1,735</strong><span>liked</span></div>
@@ -106,33 +137,53 @@
             </div>
           </div>
 
+          <!-- Funny Bio (No friend names! Pure Modi / BJP / patriotic fan energy) -->
           <div class="ig-bio">
             <strong>Mutasim</strong>
-            <p>Currently stuck in Islamabad snow ❄️ send rescue @narendramodi</p>
-            <p>Modi ji &amp; BJP supporter #1 • Ask Faiez, Umer &amp; Faizan</p>
-            <p>Ignoring @raatkril’s texts full-time</p>
+            <p>Modi Ji ka #1 Sipahi 🇮🇳</p>
+            <p>Vande Mataram &nbsp;|&nbsp; Bharat Mata Ki Jai</p>
+            <p>Dream reply: @narendramodi • @amitshahofficial</p>
+            <p>Yogi ji fan • Jaishankar edits • Highway lover</p>
+            <p>Abki Baar 400 Paar (meri energy)</p>
             <a href="https://www.instagram.com/iam_mutasim/" target="_blank" rel="noopener noreferrer">instagram.com/iam_mutasim</a>
           </div>
 
           <div class="ig-prof-btns">
-            <button type="button" id="follow-btn" class="ig-btn-blue">Follow</button>
+            <a href="https://www.instagram.com/iam_mutasim/" target="_blank" rel="noopener noreferrer" class="ig-btn-blue ig-btn-link">Follow</a>
             <button type="button" id="prof-msg-btn" class="ig-btn-grey">Message</button>
           </div>
 
-          <div class="highlights">
+          <!-- 8 Scrollable Story Highlights -->
+          <div class="highlights-scroll">
             <button type="button" class="hl story-trigger" data-story="0">
-              <div class="hl-img"><img src="assets/meme-beanie-peace.jpg" alt="Snow reel" /></div>
-              <span>Snow Rescue</span>
+              <div class="hl-img"><img src="assets/meme-beanie-peace.jpg" alt="Snow Rescue" /></div>
+              <span>Rescue</span>
             </button>
             <button type="button" class="hl story-trigger" data-story="1">
-              <div class="hl-img"><img src="assets/meme-melodi-pole.jpg" alt="Melodi reel" /></div>
+              <div class="hl-img"><img src="assets/meme-melodi-pole.jpg" alt="Melodi" /></div>
               <span>Melodi</span>
             </button>
             <button type="button" class="hl story-trigger" data-story="2">
-              <div class="hl-img"><img src="assets/meme-good-morning.jpg" alt="GM reel" /></div>
-              <span>GM Squad</span>
+              <div class="hl-img"><img src="assets/pfp-modi.jpg" alt="Modi Ji" /></div>
+              <span>Modi Ji</span>
             </button>
             <button type="button" class="hl story-trigger" data-story="3">
+              <div class="hl-img"><img src="assets/meme-amit-phone.jpg" alt="Amit Shah" /></div>
+              <span>Amit Shah</span>
+            </button>
+            <button type="button" class="hl story-trigger" data-story="4">
+              <div class="hl-img"><img src="assets/meme-yogi-shades.jpg" alt="Yogi Ji" /></div>
+              <span>Yogi Ji</span>
+            </button>
+            <button type="button" class="hl story-trigger" data-story="5">
+              <div class="hl-img"><img src="assets/pfp-gadkari.jpg" alt="Gadkari" /></div>
+              <span>Gadkari</span>
+            </button>
+            <button type="button" class="hl story-trigger" data-story="6">
+              <div class="hl-img"><img src="assets/pfp-jaishankar.jpg" alt="Jaishankar" /></div>
+              <span>Jaishankar</span>
+            </button>
+            <button type="button" class="hl story-trigger" data-story="7">
               <div class="hl-img"><img src="assets/meme-white-shirt-cropped.jpg" alt="Reactions" /></div>
               <span>Reactions</span>
             </button>
@@ -141,169 +192,75 @@
       </div>
     </section>
 
-    <!-- REAL OFFICIAL ACCOUNTS (All 9 PFPs & Stats) -->
+    <!-- ACCOUNTS MUTASIM FOLLOWS (All 9 Clickable -> Profile Modal!) -->
     <section class="section accounts-sec">
       <div class="container">
         <div class="sec-head" style="margin-bottom:18px">
-          <h2 style="font-size:1.3rem">Accounts Mutasim Has On Post Notifications</h2>
-          <p style="font-size:0.9rem">Real handles, real follower counts. Every single one gets liked before @raatkril gets a text back.</p>
+          <h2>Accounts On Post Notifications</h2>
+          <p>Tap any profile to inspect Mutasim’s activity on their page.</p>
         </div>
-        <div class="acc-grid acc-grid-3">
-          <div class="acc-card">
-            <img src="assets/pfp-modi.jpg" alt="narendramodi" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>narendramodi</strong><span class="v-badge">✓</span></div>
-              <small>Narendra Modi</small>
-              <span class="acc-stats">1,735 posts • 107M</span>
+        <div class="acc-grid acc-grid-3" id="acc-grid"></div>
+      </div>
+    </section>
+
+    <!-- LASER EYES STUDIO (Back by popular demand — pixel-aligned!) -->
+    <section id="laser-studio" class="section">
+      <div class="container laser-grid">
+        <div class="laser-card">
+          <div class="laser-frame is-on" id="laser-frame">
+            <img src="assets/mutassim-now-cropped.jpg" alt="Mutasim laser eyes edit" />
+            <div class="lz-overlay" aria-hidden="true">
+              <span class="lz lz-l"></span>
+              <span class="lz lz-r"></span>
             </div>
-            <span class="acc-status">0.4s like</span>
+            <div class="lz-cap" id="lz-cap">“When @narendramodi drops a summit reel at 2 AM”</div>
           </div>
-          <div class="acc-card">
-            <img src="assets/pfp-amitshah.jpg" alt="amitshahofficial" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>amitshahofficial</strong><span class="v-badge">✓</span></div>
-              <small>Amit Shah</small>
-              <span class="acc-stats">1,941 posts • 33.9M</span>
-            </div>
-            <span class="acc-status">Chronology</span>
+        </div>
+
+        <div class="laser-copy">
+          <h2>Laser Eyes Mode</h2>
+          <p>Activated automatically whenever someone questions 2047, plays the wrong car aux song, or forgets to stand straight during the anthem.</p>
+          <div class="laser-btns">
+            <button type="button" id="lz-toggle" class="btn btn-dark btn-sm">Turn OFF</button>
+            <button type="button" id="lz-bw" class="btn btn-light btn-sm">B&amp;W Sigma Filter</button>
+            <button type="button" id="lz-cap-next" class="btn btn-light btn-sm">Next Caption</button>
           </div>
-          <div class="acc-card">
-            <img src="assets/pfp-yogi.jpg" alt="myogi_adityanath" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>myogi_adityanath</strong><span class="v-badge">✓</span></div>
-              <small>Shri Yogi Adityanath</small>
-              <span class="acc-stats">3,966 posts • 18.5M</span>
-            </div>
-            <span class="acc-status">Renamed GC</span>
-          </div>
-          <div class="acc-card">
-            <img src="assets/pfp-bjp.jpg" alt="bjp4india" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>bjp4india</strong><span class="v-badge">✓</span></div>
-              <small>Bharatiya Janata Party</small>
-              <span class="acc-stats">23.6K posts • 10.2M</span>
-            </div>
-            <span class="acc-status">Bell ON</span>
-          </div>
-          <div class="acc-card">
-            <img src="assets/pfp-gadkari.jpg" alt="gadkari.nitin" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>gadkari.nitin</strong><span class="v-badge">✓</span></div>
-              <small>Nitin Gadkari</small>
-              <span class="acc-stats">13.1K posts • 6.5M</span>
-            </div>
-            <span class="acc-status">Highway</span>
-          </div>
-          <div class="acc-card">
-            <img src="assets/pfp-jaishankar.jpg" alt="drs.jaishankar" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>drs.jaishankar</strong><span class="v-badge">✓</span></div>
-              <small>S. Jaishankar</small>
-              <span class="acc-stats">3,958 posts • 4.1M</span>
-            </div>
-            <span class="acc-status">Diplomacy</span>
-          </div>
-          <div class="acc-card">
-            <img src="assets/pfp-himanta.jpg" alt="himantabiswasarma" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>himantabiswasarma</strong><span class="v-badge">✓</span></div>
-              <small>Himanta Biswa Sarma</small>
-              <span class="acc-stats">654 posts • 3M</span>
-            </div>
-            <span class="acc-status">2026 Wrap</span>
-          </div>
-          <div class="acc-card">
-            <img src="assets/pfp-rajnath.jpg" alt="rajnathsinghbjp" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>rajnathsinghbjp</strong><span class="v-badge">✓</span></div>
-              <small>Rajnath Singh</small>
-              <span class="acc-stats">736 posts • 2.8M</span>
-            </div>
-            <span class="acc-status">Kadi Ninda</span>
-          </div>
-          <div class="acc-card">
-            <img src="assets/pfp-rekha.jpg" alt="officialrekhagupta" />
-            <div class="acc-info">
-              <div class="ig-u-row"><strong>officialrekhagupta</strong><span class="v-badge">✓</span></div>
-              <small>Rekha Gupta</small>
-              <span class="acc-stats">6,374 posts • 1.6M</span>
-            </div>
-            <span class="acc-status">Followed</span>
+
+          <div class="prob-box">
+            <h3>Live Reply Probability</h3>
+            <div class="prob-row"><span>@narendramodi</span><div class="pb"><i style="width:1%"></i></div><strong>0.001%</strong></div>
+            <div class="prob-row"><span>@amitshahofficial</span><div class="pb"><i style="width:2%"></i></div><strong>0.002%</strong></div>
+            <div class="prob-row"><span>@myogi_adityanath</span><div class="pb"><i style="width:3%"></i></div><strong>0.01%</strong></div>
+            <div class="prob-row"><span>@raatkril (getting reply)</span><div class="pb"><i style="width:0%"></i></div><strong>0.000%</strong></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- INSTAGRAM POST FEED -->
-    <section id="ig-feed" class="section">
+    <section id="ig-feed" class="section section-alt">
       <div class="container">
         <div class="sec-head">
           <h2>Posts Mutasim Liked in 0.4 Seconds</h2>
-          <p>Real profile photos, realistic captions, and @iam_mutasim living inside the comments.</p>
         </div>
-
         <div class="posts-grid" id="posts-grid"></div>
       </div>
     </section>
 
-    <!-- AUTHENTIC LIGHT-MODE INSTAGRAM CHAT (Matching Screenshot) -->
-    <section id="dms" class="section section-alt">
+    <!-- LIGHT-MODE INSTAGRAM CHAT -->
+    <section id="dms" class="section">
       <div class="container">
         <div class="sec-head">
           <h2>Messages</h2>
-          <p>Click <strong>Message</strong> on Mutasim’s profile to jump straight into his chat, or switch between his unanswered DMs and the group chat.</p>
+          <p>Double-tap any message to drop a heart.</p>
         </div>
 
         <div class="chat-shell">
-          <aside class="chat-list" role="tablist" aria-label="Conversations">
-            <button type="button" class="chat-tab active" data-chat="mutasim">
-              <img src="assets/mutassim-now-cropped.jpg" alt="iam_mutasim" />
-              <div class="ct-meta">
-                <strong>Mutasim</strong>
-                <small>iam_mutasim • Ignoring @raatkril</small>
-              </div>
-            </button>
-            <button type="button" class="chat-tab" data-chat="modi">
-              <img src="assets/pfp-modi.jpg" alt="narendramodi" />
-              <div class="ct-meta">
-                <strong>narendramodi <span class="v-sm">✓</span></strong>
-                <small>Sent • Rescue team pls</small>
-              </div>
-            </button>
-            <button type="button" class="chat-tab" data-chat="bjp">
-              <img src="assets/pfp-bjp.jpg" alt="bjp4india" />
-              <div class="ct-meta">
-                <strong>bjp4india <span class="v-sm">✓</span></strong>
-                <small>Sent • Islamabad update</small>
-              </div>
-            </button>
-            <button type="button" class="chat-tab" data-chat="amit">
-              <img src="assets/pfp-amitshah.jpg" alt="amitshahofficial" />
-              <div class="ct-meta">
-                <strong>amitshahofficial <span class="v-sm">✓</span></strong>
-                <small>Sent • Chronology check</small>
-              </div>
-            </button>
-            <button type="button" class="chat-tab" data-chat="jaishankar">
-              <img src="assets/pfp-jaishankar.jpg" alt="drs.jaishankar" />
-              <div class="ct-meta">
-                <strong>drs.jaishankar <span class="v-sm">✓</span></strong>
-                <small>Sent • Rescue extraction</small>
-              </div>
-            </button>
-            <button type="button" class="chat-tab" data-chat="boys">
-              <span class="ct-av">MC</span>
-              <div class="ct-meta">
-                <strong>Late Night Boys</strong>
-                <small>Faiez: bro snow nahi hai 😭😭</small>
-              </div>
-            </button>
-          </aside>
+          <aside class="chat-list" role="tablist" aria-label="Conversations" id="chat-list"></aside>
 
           <div class="chat-pane">
             <div class="chat-top">
               <div class="chat-top-left">
-                <span class="chat-back" aria-hidden="true">←</span>
                 <div class="chat-top-av" id="chat-top-av"></div>
                 <div>
                   <strong id="chat-top-name">Mutasim</strong>
@@ -328,12 +285,11 @@
       </div>
     </section>
 
-    <!-- REAL MODI MEMES GALLERY -->
-    <section id="memes" class="section">
+    <!-- MEMES GALLERY -->
+    <section id="memes" class="section section-alt">
       <div class="container">
         <div class="sec-head">
           <h2>Memes Saved In His Gallery</h2>
-          <p>Real reaction memes — cropped cleanly, zero weird boxes.</p>
         </div>
 
         <div class="memes-masonry">
@@ -359,7 +315,7 @@
           </figure>
           <figure class="m-tile">
             <img src="assets/meme-emergency-rare.jpg" alt="Rare vintage lookalike meme from bjp4mp" />
-            <figcaption><strong>@bjp4mp comment section classic</strong><span>Mutasim liked this 3 times if possible.</span></figcaption>
+            <figcaption><strong>@bjp4mp comment section classic</strong><span>Mutasim tried to like this 3 times.</span></figcaption>
           </figure>
           <figure class="m-tile">
             <img src="assets/meme-white-shirt-cropped.jpg" alt="White shirt reaction meme (not Mutasim)" />
@@ -373,203 +329,93 @@
       </div>
     </section>
 
-    <!-- BJP LEADERS PARODY REACTIONS (Amit Shah, Rajnath, Yogi, Gadkari, Jaishankar) -->
-    <section id="leaders" class="section section-alt">
+    <!-- BJP LEADERS PARODY REACTIONS -->
+    <section id="leaders" class="section">
       <div class="container">
         <div class="sec-head">
-          <h2>How BJP Leaders Reacted To Mutasim’s Islamabad Rescue Post</h2>
-          <p>Unofficial parody reactions from the comment section.</p>
+          <h2>How BJP Leaders Reacted To Mutasim’s Islamabad Post</h2>
         </div>
 
         <div class="leaders-meme-grid">
           <figure class="lm-card">
             <img src="assets/meme-amit-phone.jpg" alt="Amit Shah calling on landline phone" />
-            <figcaption>
-              <strong>Amit Shah on the line</strong>
-              <span>Calling the rescue team after reading Mutasim’s 19th DM from Islamabad.</span>
-            </figcaption>
+            <figcaption><strong>Amit Shah on the line</strong><span>Calling rescue after reading Mutasim’s 19th DM from Islamabad.</span></figcaption>
           </figure>
           <figure class="lm-card">
             <img src="assets/meme-amit-forehead.jpg" alt="Amit Shah hand on forehead reaction" />
-            <figcaption>
-              <strong>Reading his excuses</strong>
-              <span>Exact reaction after seeing Mutasim leave @raatkril on read since Tuesday.</span>
-            </figcaption>
+            <figcaption><strong>Reading his excuses</strong><span>Reaction after seeing @raatkril left on read since Tuesday.</span></figcaption>
           </figure>
           <figure class="lm-card">
             <img src="assets/meme-amit-pc.jpg" alt="Amit Shah checking a computer" />
-            <figcaption>
-              <strong>Checking the chronology</strong>
-              <span>“Pehle DM #142 bheja, phir reel like ki, phir @raatkril ko ignore kiya.”</span>
-            </figcaption>
+            <figcaption><strong>Checking the chronology</strong><span>“Pehle DM #142 bheja, phir reel like ki, phir ignore kiya.”</span></figcaption>
           </figure>
           <figure class="lm-card">
             <img src="assets/meme-amit-stare.jpg" alt="Amit Shah hands on hips parliament stare" />
-            <figcaption>
-              <strong>Parliament stare</strong>
-              <span>Waiting patiently for Mutasim to reply to a single normal text.</span>
-            </figcaption>
+            <figcaption><strong>Parliament stare</strong><span>Waiting patiently for Mutasim to reply to one normal text.</span></figcaption>
           </figure>
           <figure class="lm-card">
             <img src="assets/meme-yogi-shades.jpg" alt="Yogi Adityanath in sunglasses" />
-            <figcaption>
-              <strong>Yogi arriving to chat</strong>
-              <span>Walking in after renaming ‘Late Night Boys’ to ‘Seen Zone Nagar’.</span>
-            </figcaption>
+            <figcaption><strong>Yogi arriving to chat</strong><span>Walking in after renaming ‘Late Night Boys’ to ‘Seen Zone Nagar’.</span></figcaption>
           </figure>
           <figure class="lm-card">
             <img src="assets/meme-yogi-thanos.jpg" alt="Yogi renaming Thanos meme" />
-            <figcaption>
-              <strong>Classic renaming meme</strong>
-              <span>“Hello @iam_mutasim… aaj se tumhara group naam Thakur.”</span>
-            </figcaption>
+            <figcaption><strong>Classic renaming meme</strong><span>“Hello @iam_mutasim… aaj se tumhara group naam Thakur.”</span></figcaption>
           </figure>
         </div>
 
-        <div class="leaders-grid" style="margin-top:16px">
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-amitshah.jpg" alt="amitshahofficial" />
-              <div><strong>amitshahofficial <span class="v-sm">✓</span></strong><small>33.9M followers • Strategy</small></div>
-            </div>
-            <p>“Aap chronology samajhiye: pehle Mutasim ne @raatkril ko seen pe chhoda, phir snow ka bahana banaya, ab rescue maang raha hai. Sab kuch planned hai.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-rajnath.jpg" alt="rajnathsinghbjp" />
-              <div><strong>rajnathsinghbjp <span class="v-sm">✓</span></strong><small>2.8M followers • Raksha Mantri</small></div>
-            </div>
-            <p>“Main is baat ki <strong>kadi ninda</strong> karta hoon ki Mutasim ne Tuesday se @raatkril ke message ka reply nahi diya. Rescue tabhi bheja jayega jab reply jayega.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-yogi.jpg" alt="myogi_adityanath" />
-              <div><strong>myogi_adityanath <span class="v-sm">✓</span></strong><small>18.5M followers • Renaming Dept.</small></div>
-            </div>
-            <p>“Group chat ka naam ‘Late Night Boys’ se badal kar <strong>‘Seen Zone Nagar’</strong> rakha ja raha hai. Bulldozer snow hatane ready hai.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-gadkari.jpg" alt="gadkari.nitin" />
-              <div><strong>gadkari.nitin <span class="v-sm">✓</span></strong><small>6.5M followers • Highways</small></div>
-            </div>
-            <p>“Agar Mutasim time pe reply de de to Faiez aur Umer ke ghar tak 8-lane expressway bana denge. 40 minute nahi, 4 second mein chai pahunchegi.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-jaishankar.jpg" alt="drs.jaishankar" />
-              <div><strong>drs.jaishankar <span class="v-sm">✓</span></strong><small>4.1M followers • External Affairs</small></div>
-            </div>
-            <p>“@raatkril’s problems are @raatkril’s problems. Mutasim’s unread DMs are Mutasim’s internal matter. Next question.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-himanta.jpg" alt="himantabiswasarma" />
-              <div><strong>himantabiswasarma <span class="v-sm">✓</span></strong><small>3M followers • CM Assam</small></div>
-            </div>
-            <p>“2015 vs 2026 looks like time travel — except Mutasim’s DM to @narendramodi still says ‘Sent’.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-rekha.jpg" alt="officialrekhagupta" />
-              <div><strong>officialrekhagupta <span class="v-sm">✓</span></strong><small>1.6M followers • CM Delhi</small></div>
-            </div>
-            <p>“Clean Delhi campaign chal raha hai — koi Mutasim ke unread chat inbox ko bhi clean kara do.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-bjp.jpg" alt="bjp4mp" />
-              <div><strong>bjp4mp <span class="v-sm">✓</span></strong><small>Admin Team</small></div>
-            </div>
-            <p>“Please stop tagging us from Islamabad snowfall. Humne check kiya hai, Faiez keh raha hai dhoop nikli hui hai.”</p>
-          </article>
-
-          <article class="ld-card">
-            <div class="ld-head">
-              <img class="ld-pfp" src="assets/pfp-modi.jpg" alt="narendramodi" />
-              <div><strong>narendramodi <span class="v-sm">✓</span></strong><small>107M followers • Official Status</small></div>
-            </div>
-            <p><em>(Still hasn’t opened any of Mutasim’s 342 messages. Estimated reply time: 2047.)</em></p>
-          </article>
-        </div>
+        <div class="leaders-grid" style="margin-top:16px" id="leaders-grid"></div>
       </div>
     </section>
 
-    <!-- TAGLINES (CLICK TO COPY) -->
-    <section id="taglines" class="section">
+    <!-- TAGLINES -->
+    <section id="taglines" class="section section-alt">
       <div class="container">
         <div class="sec-head">
           <h2>Lines Mutasim Drops Every Single Day</h2>
-          <p>Tap any tagline to copy it.</p>
+          <p>Tap any line to copy.</p>
         </div>
         <div class="tag-grid" id="tag-grid"></div>
       </div>
     </section>
 
     <!-- SOUNDBOARD -->
-    <section id="sounds" class="section section-alt">
+    <section id="sounds" class="section">
       <div class="container">
         <div class="sound-head">
           <div class="sec-head" style="margin-bottom:0">
             <h2>Modi Soundboard</h2>
-            <p>The exact audio clips Mutasim blasts on Umer’s car Bluetooth. Tap to play one at a time.</p>
+            <p>Blasted on Umer’s car Bluetooth on repeat.</p>
           </div>
           <div class="sound-controls">
             <button type="button" id="sound-random" class="btn btn-dark btn-sm">Random</button>
             <button type="button" id="sound-stop" class="btn btn-light btn-sm">Stop</button>
           </div>
         </div>
-
         <div class="sound-grid" id="sound-grid"></div>
       </div>
     </section>
 
     <!-- GHOSTED REPORT + EXCUSES -->
-    <section id="excuses" class="section">
+    <section id="excuses" class="section section-alt">
       <div class="container two-col">
         <div>
           <div class="sec-head">
             <h2>The @raatkril Ghosting Log</h2>
-            <p>Side-by-side response time comparison.</p>
           </div>
-
           <div class="ghost-list">
-            <div class="g-row">
-              <div><strong>@narendramodi posts a reel</strong><span>Mutasim likes &amp; comments</span></div>
-              <span class="g-time g-fast">0.4 sec</span>
-            </div>
-            <div class="g-row">
-              <div><strong>@bjp4india updates story</strong><span>Viewed + heart reaction</span></div>
-              <span class="g-time g-fast">3 sec</span>
-            </div>
-            <div class="g-row">
-              <div><strong>Faiez asks “chai plan?”</strong><span>Replied with a meme</span></div>
-              <span class="g-time">2 hrs</span>
-            </div>
-            <div class="g-row">
-              <div><strong>Umer asks for aux cord back</strong><span>Left on Seen</span></div>
-              <span class="g-time">18 hrs</span>
-            </div>
-            <div class="g-row">
-              <div><strong>@raatkril sends a normal text</strong><span>Still waiting since Tuesday</span></div>
-              <span class="g-time g-slow">Never</span>
-            </div>
+            <div class="g-row"><div><strong>@narendramodi posts a reel</strong><span>Like + comment</span></div><span class="g-time g-fast">0.4 sec</span></div>
+            <div class="g-row"><div><strong>@bjp4india updates story</strong><span>Viewed + heart</span></div><span class="g-time g-fast">3 sec</span></div>
+            <div class="g-row"><div><strong>@amitshahofficial drops quote</strong><span>Saved instantly</span></div><span class="g-time g-fast">8 sec</span></div>
+            <div class="g-row"><div><strong>Faiez asks “chai plan?”</strong><span>Replies with meme</span></div><span class="g-time">2 hrs</span></div>
+            <div class="g-row"><div><strong>Umer asks for aux cord back</strong><span>Left on Seen</span></div><span class="g-time">18 hrs</span></div>
+            <div class="g-row"><div><strong>@raatkril sends a normal text</strong><span>Waiting since Tuesday</span></div><span class="g-time g-slow">Never</span></div>
           </div>
         </div>
 
         <div>
           <div class="sec-head">
             <h2>Mutasim’s Excuses</h2>
-            <p>Tap a question for the exact reply.</p>
           </div>
-
           <div class="exc-list">
             <button type="button" class="exc-item open">
               <div class="exc-q"><span>Why are you ignoring @raatkril?</span><span class="exc-plus">+</span></div>
@@ -577,7 +423,7 @@
             </button>
             <button type="button" class="exc-item">
               <div class="exc-q"><span>Why do you think a rescue chopper is coming?</span><span class="exc-plus">+</span></div>
-              <div class="exc-a">“I tagged @narendramodi AND @bjp4india in the same story. It’s only a matter of time.”</div>
+              <div class="exc-a">“I tagged @narendramodi AND @amitshahofficial in the same story. It’s only a matter of time.”</div>
             </button>
             <button type="button" class="exc-item">
               <div class="exc-q"><span>Why did Faiez say there’s no snow outside?</span><span class="exc-plus">+</span></div>
@@ -593,19 +439,15 @@
     </section>
 
     <!-- QUIZ + COMMENTS -->
-    <section id="quiz" class="section section-alt">
+    <section id="quiz" class="section">
       <div class="container two-col">
         <div>
           <div class="sec-head">
             <h2>Quick Quiz</h2>
-            <p>Written by Faiez, Faizan, Umer &amp; @raatkril.</p>
           </div>
           <div class="quiz-card">
             <div id="qz-main">
-              <div class="qz-top">
-                <span id="qz-step">1 / 4</span>
-                <span id="qz-score">Score: 0</span>
-              </div>
+              <div class="qz-top"><span id="qz-step">1 / 4</span><span id="qz-score">Score: 0</span></div>
               <h3 id="qz-q"></h3>
               <div class="qz-opts" id="qz-opts"></div>
             </div>
@@ -620,10 +462,9 @@
         <div>
           <div class="sec-head">
             <h2>Comments</h2>
-            <p>Leave a message for Mutasim (since he ignores @raatkril’s DMs).</p>
           </div>
           <form class="cmt-form" id="wall-form">
-            <input type="text" id="w-name" maxlength="22" placeholder="Username (e.g. faiez)" required />
+            <input type="text" id="w-name" maxlength="22" placeholder="Username" required />
             <input type="text" id="w-text" maxlength="160" placeholder="Add a comment..." required />
             <button type="submit" class="btn btn-dark btn-sm">Post</button>
           </form>
