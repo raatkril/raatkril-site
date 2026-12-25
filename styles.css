@@ -87,6 +87,48 @@ button, input { font-family: inherit; }
 .nav a { text-decoration: none; white-space: nowrap; transition: color 0.15s; }
 .nav a:hover { color: var(--text); }
 
+/* Headline Alert Strip */
+.alert-strip {
+  background: #111111;
+  color: #f5f5f5;
+  font-size: 0.86rem;
+}
+.alert-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+}
+.alert-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  line-height: 1.35;
+}
+.alert-tag {
+  background: #ed4956;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.alert-copy strong { color: #fff; }
+.alert-close {
+  background: none;
+  border: none;
+  color: #a8a8a8;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+.alert-close:hover { color: #fff; }
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -340,6 +382,23 @@ button, input { font-family: inherit; }
 .m-tile span { font-size: 0.8rem; color: var(--muted); }
 
 /* BJP Leaders Parody Reactions */
+.leaders-meme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.lm-card {
+  margin: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.lm-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #111;
+}
+.lm-card figcaption { padding: 11px 13px; }
+.lm-card strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+.lm-card span { font-size: 0.82rem; color: var(--muted); }
 .leaders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .ld-card {
   background: #fff;
@@ -472,7 +531,7 @@ button, input { font-family: inherit; }
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid, .acc-grid, .posts-grid, .chat-shell, .two-col, .sound-grid { grid-template-columns: 1fr; }
-  .memes-masonry, .leaders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .memes-masonry, .leaders-grid, .leaders-meme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .chat-list { flex-direction: row; overflow-x: auto; border-right: none; border-bottom: 1px solid var(--border); }
   .chat-tab { min-width: 195px; border-bottom: none; border-right: 1px solid var(--border-soft); }
   .chat-back { display: inline; }
@@ -486,7 +545,7 @@ button, input { font-family: inherit; }
   .section { padding: 40px 0; }
   .status-strip { grid-template-columns: repeat(2, 1fr); }
   .hero-actions .btn { width: 100%; }
-  .memes-masonry, .leaders-grid { grid-template-columns: 1fr; }
+  .memes-masonry, .leaders-grid, .leaders-meme-grid { grid-template-columns: 1fr; }
   .cmt-form { grid-template-columns: 1fr; }
   .c-row { max-width: 86%; }
   .acc-status { display: none; }

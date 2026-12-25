@@ -15,6 +15,11 @@ async function copyStr(s, msg) {
   toast(msg);
 }
 
+/* ---------- Alert Strip Dismiss ---------- */
+document.getElementById('alert-close')?.addEventListener('click', () => {
+  document.getElementById('alert-strip')?.classList.add('hidden');
+});
+
 /* ---------- Follow Button ---------- */
 const followBtn = document.getElementById('follow-btn');
 followBtn.addEventListener('click', () => {
