@@ -60,32 +60,16 @@ button, input { font-family: inherit; }
 .topbar-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  min-height: 58px;
+  justify-content: center;
+  min-height: 54px;
 }
 .wordmark {
   text-decoration: none;
   font-weight: 800;
-  font-size: 1.04rem;
+  font-size: 1.06rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  flex-shrink: 0;
 }
-.nav {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--muted);
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding: 4px 0;
-}
-.nav::-webkit-scrollbar { display: none; }
-.nav a { text-decoration: none; white-space: nowrap; transition: color 0.15s; }
-.nav a:hover { color: var(--text); }
 
 /* Headline Alert Strip */
 .alert-strip {
@@ -538,9 +522,7 @@ button, input { font-family: inherit; }
   .ig-profile { max-width: 420px; width: 100%; margin: 0 auto; }
 }
 @media (max-width: 560px) {
-  .topbar-inner { gap: 10px; }
-  .wordmark { font-size: 0.96rem; }
-  .nav { gap: 12px; font-size: 0.84rem; }
+  .wordmark { font-size: 1rem; }
   .hero { padding: 30px 0 38px; }
   .section { padding: 40px 0; }
   .status-strip { grid-template-columns: repeat(2, 1fr); }
