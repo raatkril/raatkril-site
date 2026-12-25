@@ -81,6 +81,32 @@ const postsData = [
     c1: { u: 'iam_mutasim', t: 'Ek Paani Do Phool, Modi Ji Beautiful.' },
     c2: { u: 'faizan_09', t: '@raatkril dekho isko phir shuru ho gaya' },
     time: '4 days ago'
+  },
+  {
+    user: 'amitshahofficial',
+    av: 'assets/pfp-amitshah.jpg',
+    sub: 'Union Home Minister • 33.9M followers',
+    v: true,
+    img: 'assets/meme-amit-pc.jpg',
+    alt: 'Amit Shah checking PC',
+    likes: 614200,
+    cap: 'Reviewing the chronology carefully tonight.',
+    c1: { u: 'iam_mutasim', t: 'Sir check karo @raatkril ne pehle ghost kiya tha' },
+    c2: { u: 'raatkril', t: 'JHOOTH. screenshots hain mere paas' },
+    time: '5 days ago'
+  },
+  {
+    user: 'myogi_adityanath',
+    av: 'assets/pfp-yogi.jpg',
+    sub: 'Chief Minister of Uttar Pradesh • 18.5M followers',
+    v: true,
+    img: 'assets/meme-yogi-shades.jpg',
+    alt: 'Yogi Adityanath in sunglasses',
+    likes: 482310,
+    cap: 'New year, new names.',
+    c1: { u: 'iam_mutasim', t: 'Sir Late Night Boys ka naam badal do pls' },
+    c2: { u: 'umer.xd', t: 'bro literally lives in @myogi_adityanath comments' },
+    time: '1 week ago'
   }
 ];
 
@@ -234,6 +260,34 @@ const chats = {
       { sep: 'DEC 25, 1:22 PM' },
       { out: true, img: 'assets/meme-rally-pc.jpg' },
       { out: true, text: 'Islamabad rescue helpline number hai kya?', seen: 'Sent 1h ago' }
+    ]
+  },
+  amit: {
+    name: 'amitshahofficial',
+    sub: 'Official account • 33.9M followers',
+    note: 'No reply',
+    avImg: 'assets/pfp-amitshah.jpg',
+    verified: true,
+    footerNote: 'Chronology currently under review (maybe).',
+    msgs: [
+      { sep: 'DEC 12, 11:02 PM' },
+      { out: true, text: 'Sir aap chronology samjhao @raatkril ko' },
+      { out: true, img: 'assets/meme-amit-forehead.jpg' },
+      { out: true, text: 'Rescue team ready ho to batana sir snow zyada hai', seen: 'Sent 4h ago' }
+    ]
+  },
+  jaishankar: {
+    name: 'drs.jaishankar',
+    sub: 'External Affairs • 4.1M followers',
+    note: 'No reply',
+    avImg: 'assets/pfp-jaishankar.jpg',
+    verified: true,
+    footerNote: 'Internal matter — no replies expected.',
+    msgs: [
+      { sep: 'DEC 20, 1:47 AM' },
+      { out: true, text: 'Sir diplomatic extraction from Islamabad possible hai?' },
+      { out: true, text: 'Main cold drinks aur chai khud manage kar lunga' },
+      { out: true, text: 'Sir laser eyes edit best tha btw 🔥', seen: 'Sent 3d ago' }
     ]
   },
   boys: {
@@ -602,3 +656,36 @@ document.getElementById('wall-form').addEventListener('submit', (e) => {
   try { localStorage.setItem(WALL_KEY, JSON.stringify(wall.slice(0, 20))); } catch (_) {}
   e.target.reset(); drawWall(); toast('Comment posted');
 });
+
+/* ---------- Taglines Click-to-Copy ---------- */
+const moreTaglines = [
+  'East or West, Modi Ji Best',
+  'Ek Paani Do Phool, Modi Ji Beautiful',
+  'Abki Baar 400 Paar',
+  'Modi Hai To Mumkin Hai',
+  'Aap Chronology Samajhiye',
+  'Kadi Ninda (for ignoring @raatkril)',
+  'Group Rename: Seen Zone Nagar',
+  'Sab Changa Si (except @raatkril’s DMs)',
+  'Waah Modiji Waah',
+  'Rona Band Kijiye — Faiez',
+  'Is Sajjan Ko Kya Takleef Hai Bhai?',
+  'Viksit Bharat 2047 (reply ETA)',
+  'Main Akela Hi Chala Tha',
+  'Hypocrisy Ki Bhi Seema Hoti Hai',
+  'Melody Khaiye, Khud Jaan Jaiye',
+  'Send Rescue Team To Islamabad',
+  'Modi ji reply kab aa raha hai?',
+  'Vande Mataram'
+];
+const tgWrap = document.getElementById('tag-grid');
+if (tgWrap) {
+  moreTaglines.forEach((t) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tg-chip';
+    b.textContent = `“${t}”`;
+    b.addEventListener('click', () => copyStr(t, `Copied: ${t}`));
+    tgWrap.appendChild(b);
+  });
+}
